@@ -27,6 +27,15 @@ export function ChannelDetailView({ channel }: ChannelDetailViewProps) {
   const { t } = useI18n();
   const categories = channel.categories ?? [];
   const altNames = channel.altNames ?? [];
+  const safeWebsite = (() => {
+    if (!channel.website) return null;
+    try {
+      const url = new URL(channel.website);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+    } catch {
+      return null;
+    }
+  })();
 
   return (
     <div className="page-shell py-10 sm:py-14 max-w-4xl">
@@ -89,8 +98,14 @@ export function ChannelDetailView({ channel }: ChannelDetailViewProps) {
               {t("channelDetail.watchInPlayer")}
             </Button>
           </Link>
-          {channel.website && (
-            <a href={channel.website} target="_blank" rel="noopener noreferrer">
+          <Link href={`/programmes?q=${encodeURIComponent(channel.name)}&country=${encodeURIComponent(channel.country.toUpperCase())}`}>
+            <Button variant="outline" size="sm" className="gap-2">
+              <Tv className="h-4 w-4" aria-hidden />
+              {t("channelDetail.findProgrammes")}
+            </Button>
+          </Link>
+          {safeWebsite && (
+            <a href={safeWebsite} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm" className="gap-2">
                 <ExternalLink className="h-4 w-4" aria-hidden />
                 {t("channelDetail.website")}

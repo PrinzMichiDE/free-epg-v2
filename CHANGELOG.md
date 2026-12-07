@@ -2,6 +2,17 @@
 
 All notable changes to FreeEPG are documented here. Detailed compliance-oriented entries live in [`internal-docs/prozesse/changelog.md`](internal-docs/prozesse/changelog.md).
 
+## 2026-12-07 — Channel search UX & cross-navigation
+
+### Added
+- Channel search now supports an **EPG-only** filter, live result count, and a clear-filters action.
+- Channel search filters (`q`, `country`, `hasEpg`, `page`) are synced to the URL for shareable/bookmarkable searches.
+- Channel detail pages link directly to programme search for the selected channel.
+
+### Changed
+- `/api/channels` accepts `hasEpg=1` to return only channels with EPG data.
+- Channel list empty/loading states clarified; channel website links are validated as http(s) before rendering.
+
 ## 2026-07-22 — Daily evolution (admin ops, UX & security)
 
 ### Added

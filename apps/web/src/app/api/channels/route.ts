@@ -7,14 +7,16 @@ export async function GET(request: NextRequest) {
   try {
     const db = getDatabase();
     const { searchParams } = request.nextUrl;
-    const q = searchParams.get("q") ?? "";
-    const country = searchParams.get("country") ?? "";
+    const q = searchParams.get("q")?.trim() ?? "";
+    const country = searchParams.get("country")?.trim() ?? "";
+    const hasEpg = searchParams.get("hasEpg") === "1";
     const page = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10));
     const limit = 50;
     const offset = (page - 1) * limit;
 
     const conditions = [];
     if (country) conditions.push(eq(channels.country, country.toUpperCase()));
+    if (hasEpg) conditions.push(eq(channels.hasEpg, true));
     if (q) {
       conditions.push(
         or(
