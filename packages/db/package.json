@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
-    "drizzle-kit": "^0.18.1",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
   }

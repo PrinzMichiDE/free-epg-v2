@@ -2,6 +2,11 @@
 
 All notable changes to FreeEPG are documented here. Detailed compliance-oriented entries live in [`internal-docs/prozesse/changelog.md`](internal-docs/prozesse/changelog.md).
 
+## 2026-12-08 — CI security gate fix
+
+### Fixed
+- Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
+
 ## 2026-12-07 — Channel search UX & cross-navigation
 
 ### Added
