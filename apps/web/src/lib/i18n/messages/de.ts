@@ -168,6 +168,8 @@ export const de = {
   "programmes.noResults": "Keine Sendungen gefunden.",
   "programmes.countryFilter": "Land",
   "programmes.live": "Live",
+  "programmes.resultsCount": "{count} Sendungen",
+  "programmes.clearFilters": "Filter zurücksetzen",
   "channels.title": "Sender-Suche",
   "channels.titleCountry": "Sender · {country}",
   "channels.searchPlaceholder": "Sender suchen…",

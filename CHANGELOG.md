@@ -2,6 +2,15 @@
 
 All notable changes to FreeEPG are documented here. Detailed compliance-oriented entries live in [`internal-docs/prozesse/changelog.md`](internal-docs/prozesse/changelog.md).
 
+## 2026-12-08 — Programme guide UX polish
+
+### Added
+- Programme guide shows live result count and a clear-filters action.
+- Programme guide filters (`q`, `country`, `when`, `page`) are synced to the URL for shareable links.
+
+### Changed
+- Programme guide empty/loading states clarified and channel logos lazy-loaded.
+
 ## 2026-12-08 — CI security gate fix
 
 ### Fixed

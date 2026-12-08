@@ -170,6 +170,8 @@ export const zh = {
   "programmes.noResults": "No programmes found.",
   "programmes.countryFilter": "Country",
   "programmes.live": "Live",
+  "programmes.resultsCount": "{count} programmes",
+  "programmes.clearFilters": "Clear filters",
   "channels.title": "Channel search",
   "channels.titleCountry": "Channels · {country}",
   "channels.searchPlaceholder": "Search channels…",
