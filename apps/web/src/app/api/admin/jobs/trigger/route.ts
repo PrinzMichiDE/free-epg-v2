@@ -13,6 +13,8 @@ function clientIp(request: Request): string | null {
   );
 }
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session) {

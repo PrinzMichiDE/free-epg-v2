@@ -4,6 +4,8 @@ import { authOptions } from "@/lib/auth";
 import { getDatabase } from "@/lib/db";
 import { analyticsDaily, analyticsEvents } from "@freeepg/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session) {

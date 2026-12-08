@@ -2,6 +2,11 @@
 
 All notable changes to FreeEPG are documented here. Detailed compliance-oriented entries live in [`internal-docs/prozesse/changelog.md`](internal-docs/prozesse/changelog.md).
 
+## 2026-12-08 — Web build stability
+
+### Fixed
+- Marked admin/auth API routes as dynamic and deferred production auth-env validation outside Next.js build phase, fixing Next.js data-collection build failures on admin/auth routes.
+
 ## 2026-12-08 — Programme guide UX polish
 
 ### Added
