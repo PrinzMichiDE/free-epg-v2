@@ -2,10 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Grid3x3,
+  History,
   LayoutList,
   Menu,
   Play,
@@ -23,7 +27,7 @@ import type { PlaylistPlayerData, PlaylistPlayerEntry } from "@/lib/playlists";
 import { usePlaylistFavorites } from "@/lib/player/favorites";
 import { readLastChannelId, writeLastChannelId } from "@/lib/player/last-channel";
 import { useChannelNavigation } from "@/lib/player/use-channel-navigation";
-import { writeRecentChannel } from "@/lib/player/recent-channels";
+import { readRecentChannels, writeRecentChannel } from "@/lib/player/recent-channels";
 import { readPlayerPreferences, writePlayerPreferences } from "@/lib/player/preferences";
 import type { ChannelEpgProgramme } from "@/lib/player/channel-epg";
 
@@ -56,6 +60,8 @@ function ChannelLogo({ entry }: { entry: PlaylistPlayerEntry }) {
     <img
       src={entry.logoUrl}
       alt=""
+      loading="lazy"
+      decoding="async"
       className="h-7 w-7 shrink-0 rounded-md bg-[var(--surface-muted)] object-contain p-0.5"
     />
   );
@@ -63,19 +69,63 @@ function ChannelLogo({ entry }: { entry: PlaylistPlayerEntry }) {
 
 export function PlaylistWatchView({ playlist, backHref, defaultCountry }: PlaylistWatchViewProps) {
   const { t } = useI18n();
-  const [query, setQuery] = useState("");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const countryFromUrl = searchParams.get("country")?.toUpperCase() ?? "";
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [favoritesOnly, setFavoritesOnly] = useState(() => searchParams.get("fav") === "1");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [theaterMode, setTheaterMode] = useState(false);
   const [showEpgPanel, setShowEpgPanel] = useState(true);
-  const [countryFilter, setCountryFilter] = useState<string>("all");
+  const [countryFilter, setCountryFilter] = useState<string>(countryFromUrl || "all");
   const [prefsLoaded, setPrefsLoaded] = useState(false);
-  const [activeId, setActiveId] = useState<string | null>(() =>
-    resolveInitialChannelId(playlist)
-  );
+  const hasFilters = query.trim().length > 0 || favoritesOnly || countryFilter !== "all";
+
+  const updateUrl = (next: { q?: string; fav?: boolean; country?: string }) => {
+    const params = new URLSearchParams(searchParams.toString());
+    const qVal = next.q ?? query;
+    const favVal = next.fav ?? favoritesOnly;
+    const countryVal = next.country ?? countryFilter;
+    if (qVal.trim()) params.set("q", qVal.trim()); else params.delete("q");
+    if (favVal) params.set("fav", "1"); else params.delete("fav");
+    if (countryVal && countryVal !== "all") params.set("country", countryVal.toUpperCase()); else params.delete("country");
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  const clearFilters = () => {
+    setQuery("");
+    setFavoritesOnly(false);
+    setCountryFilter("all");
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("q");
+    params.delete("fav");
+    params.delete("country");
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+  const channelFromUrl = searchParams.get("channel");
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    if (channelFromUrl && playlist.entries.some((e) => e.id === channelFromUrl)) {
+      return channelFromUrl;
+    }
+    return resolveInitialChannelId(playlist);
+  });
   const activeItemRef = useRef<HTMLLIElement | null>(null);
   const [epgCache, setEpgCache] = useState<Map<string, ChannelEpgProgramme | null>>(new Map());
+  const [recentEntries, setRecentEntries] = useState<PlaylistPlayerEntry[]>([]);
+
+  useEffect(() => {
+    setRecentEntries(
+      readRecentChannels(12)
+        .filter((item) => item.playlistCode === playlist.code)
+        .map((item) => playlist.entries.find((entry) => entry.id === item.channelId))
+        .filter((entry): entry is PlaylistPlayerEntry => Boolean(entry))
+        .slice(0, 8)
+    );
+  }, [playlist.code, playlist.entries, activeId]);
 
   const { favorites, toggleFavorite, isFavorite } = usePlaylistFavorites(
     playlist.code
@@ -113,11 +163,12 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
 
   useEffect(() => {
     if (!defaultCountry) return;
+    if (countryFromUrl) return;
     const code = defaultCountry.toUpperCase();
     if (countries.some((c) => c.code === code)) {
       setCountryFilter(code);
     }
-  }, [defaultCountry, countries]);
+  }, [defaultCountry, countries, countryFromUrl]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -152,6 +203,8 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
     } catch {}
   };
 
+  const [copied, setCopied] = useState(false);
+
   const selectChannel = (entryId: string) => {
     vibrate(8);
     setActiveId(entryId);
@@ -165,6 +218,23 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
         title: entry.title,
         logoUrl: entry.logoUrl ?? null,
       });
+    }
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("channel", entryId);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  const copyCurrentLink = async () => {
+    if (!activeChannel || typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("channel", activeChannel.id);
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // ignore clipboard failures
     }
   };
 
@@ -384,7 +454,7 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => { const v = e.target.value; setQuery(v); updateUrl({ q: v }); }}
                   placeholder={t("player.searchPlaceholder")}
                   className={cn(
                     "w-full h-11 pl-9 pr-3 rounded-sm text-base sm:text-sm",
@@ -403,6 +473,7 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
                     viewMode === "list" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "hover:bg-[var(--surface-muted)]"
                   )}
                   aria-label={t("player.channelList")}
+                  aria-pressed={viewMode === "list"}
                   title={t("player.channelList")}
                 >
                   <LayoutList className="h-4 w-4" aria-hidden />
@@ -415,6 +486,7 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
                     viewMode === "grid" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "hover:bg-[var(--surface-muted)]"
                   )}
                   aria-label={t("player.channelGrid")}
+                  aria-pressed={viewMode === "grid"}
                   title={t("player.channelGrid")}
                 >
                   <Grid3x3 className="h-4 w-4" aria-hidden />
@@ -426,7 +498,7 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
               {countries.length > 1 && (
                 <select
                   value={countryFilter}
-                  onChange={(e) => setCountryFilter(e.target.value)}
+                  onChange={(e) => { const v = e.target.value; setCountryFilter(v); updateUrl({ country: v }); }}
                   className="flex-1 min-w-[140px] h-10 rounded-sm border border-[var(--border)] bg-[var(--surface-muted)] px-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
                   aria-label={t("player.filterCountry")}
                 >
@@ -440,7 +512,8 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
               )}
               <button
                 type="button"
-                onClick={() => setFavoritesOnly((value) => !value)}
+                aria-pressed={favoritesOnly}
+                onClick={() => { const next = !favoritesOnly; setFavoritesOnly(next); updateUrl({ fav: next }); }}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium transition-colors min-h-[40px]",
                   favoritesOnly
@@ -454,14 +527,68 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
                 />
                 {t("player.favoritesOnly")}
               </button>
+              {hasFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium min-h-[40px] bg-transparent border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                  {t("player.clearFilters")}
+                </button>
+              )}
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+              <span className="tabular-nums">{t("player.resultsCount", { count: filtered.length })}</span>
+              {activeChannel && <span className="truncate">{t("player.current")}: {activeChannel.title}</span>}
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto p-2 overscroll-contain">
+            {!hasFilters && recentEntries.length > 0 && (
+              <div className="mb-4">
+                <p className="px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] inline-flex items-center gap-1.5">
+                  <History className="h-3.5 w-3.5" aria-hidden />
+                  {t("player.continueWatching")}
+                </p>
+                <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                  {recentEntries.map((entry) => {
+                    const isActive = entry.id === activeChannel?.id;
+                    return (
+                      <button
+                        key={`recent-${entry.id}`}
+                        type="button"
+                        onClick={() => selectChannel(entry.id)}
+                        className={cn(
+                          "shrink-0 flex items-center gap-2 rounded-sm border px-2 py-1.5 min-h-[40px] max-w-[170px] transition-colors",
+                          isActive
+                            ? "border-[var(--accent)] bg-[var(--accent)]/10"
+                            : "border-[var(--border)] bg-[var(--surface-muted)]/40 hover:bg-[var(--surface-muted)]"
+                        )}
+                        title={entry.title}
+                      >
+                        <ChannelLogo entry={entry} />
+                        <span className="text-xs truncate">{entry.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {filtered.length === 0 && (
-              <p className="p-4 text-sm text-[var(--muted-foreground)] text-center">
-                {t("player.noResults")}
-              </p>
+              <div className="p-6 text-center">
+                <p className="text-sm text-[var(--muted-foreground)] mb-3">{t("player.noResults")}</p>
+                {hasFilters && (
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-[var(--border)] text-xs hover:bg-[var(--surface-muted)]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                    {t("player.clearFilters")}
+                  </button>
+                )}
+              </div>
             )}
 
             {groups.map(([group, entries]) => (
@@ -591,6 +718,20 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
+          {!hasFilters && recentEntries.length > 0 && activeChannel && recentEntries[0]?.id !== activeChannel.id && (
+            <button
+              type="button"
+              onClick={() => selectChannel(recentEntries[0]!.id)}
+              className="w-full flex items-center justify-between gap-3 rounded-sm border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm hover:bg-[var(--surface-muted)] min-h-[48px]"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <History className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden />
+                <span className="text-[var(--muted-foreground)]">{t("player.continueWatching")}:</span>
+                <span className="truncate font-medium">{recentEntries[0]!.title}</span>
+              </span>
+              <span className="text-xs text-[var(--accent)] shrink-0">{t("player.resume")}</span>
+            </button>
+          )}
           <div className="lg:static sticky top-[var(--header-height,56px)] z-10 -mx-4 sm:mx-0 px-4 sm:px-0 bg-[var(--background)] sm:bg-transparent pt-2 sm:pt-0 pb-2 sm:pb-0">
             <TvPlayer
               channel={activeChannel}
@@ -684,17 +825,34 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
 
           <div className="flex items-center justify-between flex-wrap gap-2">
             <p className="text-xs text-[var(--muted-foreground)] hidden sm:block">
-              {t("player.keyboardHint")} • F: {t("player.fullscreen")}, M: {t("player.mute")}/{t("player.unmute")}, Space: Play/Pause, T: {t("player.theaterMode")}, E: EPG
+              {t("player.keyboardHint")}
             </p>
-            {activeChannel && (
-              <button
-                type="button"
-                onClick={() => setShowEpgPanel((v) => !v)}
-                className="text-xs text-[var(--accent)] hover:underline ml-auto"
-              >
-                {showEpgPanel ? t("player.hideEpg") : t("player.showEpg")}
-              </button>
-            )}
+            <div className="flex items-center gap-3 ml-auto">
+              <span className="hidden md:inline text-[11px] text-[var(--muted-foreground)]">
+                F · M · Space · T · E · C
+              </span>
+              {activeChannel && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void copyCurrentLink()}
+                    className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] min-h-[44px] inline-flex items-center gap-1.5"
+                    aria-label={copied ? t("player.copiedLink") : t("player.copyLink")}
+                    title={copied ? t("player.copiedLink") : t("player.copyLink")}
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+                    <span className="hidden sm:inline">{copied ? t("player.copiedLink") : t("player.copyLink")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowEpgPanel((v) => !v)}
+                    className="text-xs text-[var(--accent)] hover:underline min-h-[44px] inline-flex items-center"
+                  >
+                    {showEpgPanel ? t("player.hideEpg") : t("player.showEpg")}
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           {activeChannel && showEpgPanel && (
@@ -755,7 +913,7 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
               {countries.length > 1 && (
                 <select
                   value={countryFilter}
-                  onChange={(e) => setCountryFilter(e.target.value)}
+                  onChange={(e) => { const v = e.target.value; setCountryFilter(v); updateUrl({ country: v }); }}
                   className="w-full h-11 rounded-sm border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
                   aria-label={t("player.filterCountry")}
                 >
@@ -770,7 +928,8 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setFavoritesOnly((value) => !value)}
+                  aria-pressed={favoritesOnly}
+                  onClick={() => { const next = !favoritesOnly; setFavoritesOnly(next); updateUrl({ fav: next }); }}
                   className={cn(
                     "inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium transition-colors flex-1 justify-center min-h-[44px]",
                     favoritesOnly
@@ -789,13 +948,29 @@ export function PlaylistWatchView({ playlist, backHref, defaultCountry }: Playli
                   {viewMode === "list" ? <Grid3x3 className="h-3.5 w-3.5" /> : <LayoutList className="h-3.5 w-3.5" />}
                   {viewMode === "list" ? t("player.channelGrid") : t("player.channelList")}
                 </button>
+                {hasFilters && (
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] min-h-[44px]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                    {t("player.clearFilters")}
+                  </button>
+                )}
               </div>
             </div>
             <div className="flex-1 overflow-y-auto p-2">
               {filtered.length === 0 && (
-                <p className="p-4 text-sm text-[var(--muted-foreground)] text-center">
-                  {t("player.noResults")}
-                </p>
+                <div className="p-6 text-center">
+                  <p className="text-sm text-[var(--muted-foreground)] mb-3">{t("player.noResults")}</p>
+                  {hasFilters && (
+                    <button type="button" onClick={clearFilters} className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-[var(--border)] text-xs hover:bg-[var(--surface-muted)]">
+                      <X className="h-3.5 w-3.5" aria-hidden />
+                      {t("player.clearFilters")}
+                    </button>
+                  )}
+                </div>
               )}
               {groups.map(([group, entries]) => (
                 <div key={group} className="mb-4 last:mb-0">

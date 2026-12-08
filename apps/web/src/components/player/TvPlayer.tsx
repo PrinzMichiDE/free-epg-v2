@@ -64,7 +64,7 @@ function TvPlayerInner({
   exitFullscreenLabel,
   nowPlayingLabel,
 }: TvPlayerProps) {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
@@ -121,7 +121,10 @@ function TvPlayerInner({
         (target.isContentEditable ||
           target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT")
+          target.tagName === "SELECT" ||
+          target.tagName === "BUTTON" ||
+          target.tagName === "A" ||
+          target.closest("button, a, input, textarea, select, [role='button']"))
       ) {
         return;
       }
@@ -132,7 +135,7 @@ function TvPlayerInner({
       } else if (event.key === "m" || event.key === "M") {
         event.preventDefault();
         setMuted((m) => !m);
-      } else if (event.key === " ") {
+      } else if (event.key === " " && !(target instanceof HTMLVideoElement)) {
         event.preventDefault();
         const video = videoRef.current;
         if (video) {
@@ -510,8 +513,8 @@ function TvPlayerInner({
             <button
               type="button"
               className="inline-flex h-9 w-9 items-center justify-center text-white transition-colors hover:bg-black/20 active:bg-black/30"
-              aria-label={muted ? "Unmute" : "Mute"}
-              title={muted ? "Unmute (M)" : "Mute (M)"}
+              aria-label={muted ? t("player.unmute") : t("player.mute")}
+              title={muted ? `${t("player.unmute")} (M)` : `${t("player.mute")} (M)`}
               onClick={() => setMuted((m) => !m)}
             >
               {muted || volume === 0 ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
@@ -528,7 +531,8 @@ function TvPlayerInner({
                 if (v > 0 && muted) setMuted(false);
               }}
               className="w-0 group-hover/vol:w-20 sm:group-hover/vol:w-24 transition-all duration-150 h-1 mr-0 group-hover/vol:mr-2 accent-white cursor-pointer"
-              aria-label="Volume"
+              aria-label={t("player.volume")}
+              title={t("player.volume")}
             />
           </div>
         )}

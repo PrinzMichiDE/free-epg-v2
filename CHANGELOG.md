@@ -2,6 +2,17 @@
 
 All notable changes to FreeEPG are documented here. Detailed compliance-oriented entries live in [`internal-docs/prozesse/changelog.md`](internal-docs/prozesse/changelog.md).
 
+## 2026-12-08 — TV Player power UX
+
+### Added
+- TV player "Continue watching" resume action and recent-channel quick access.
+- Shareable player state via URL (`channel`, `q`, `fav`, `country`) and copy-link action for the current channel.
+- Clear-filters action and visible result count in the channel browser (desktop + mobile drawer).
+
+### Changed
+- Player channel browser keeps mobile/desktop filter UX consistent and lazy-loads channel logos.
+- Player controls use localized mute/volume labels; keyboard shortcuts avoid hijacking focused buttons/inputs.
+
 ## 2026-12-08 — Web build stability
 
 ### Fixed
