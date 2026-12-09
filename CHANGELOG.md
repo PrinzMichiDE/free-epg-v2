@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-09 — Country detail localization
+
+### Changed
+- Country detail channel table/pagination/empty-error states use i18n keys instead of hardcoded German text.
+- Added server-side i18n helper (`getServerT`) for async server components.
+
 ## 2026-12-07 — Channel search UX & cross-navigation
 
 ### Added

@@ -4,6 +4,7 @@ import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { channels } from "@freeepg/db";
 import { Badge } from "@/components/ui/Badge";
 import { getDatabase } from "@/lib/db";
+import { getServerT } from "@/lib/i18n/server";
 import { formatNumber } from "@/lib/utils";
 
 const PAGE_SIZE = 50;
@@ -19,6 +20,7 @@ export async function CountryChannelsSection({
   countryCode: cc,
   page,
 }: CountryChannelsSectionProps) {
+  const { t } = await getServerT();
   let countryChannels: (typeof channels.$inferSelect)[] = [];
   let totalCount = 0;
   let loadError = false;
@@ -52,8 +54,7 @@ export async function CountryChannelsSection({
     return (
       <div className="surface-card p-6">
         <p className="text-[var(--muted-foreground)]">
-          Die Senderliste ist gerade nicht verfügbar. Die EPG-Feeds links
-          funktionieren weiterhin — bitte in ein paar Sekunden erneut laden.
+          {t("countryDetail.loadError")}
         </p>
       </div>
     );
@@ -67,8 +68,7 @@ export async function CountryChannelsSection({
     return (
       <div className="surface-card p-6">
         <p className="text-[var(--muted-foreground)]">
-          Noch keine Sender für dieses Land importiert. Der XMLTV- und
-          Rytec-Feed steht trotzdem bereit, sobald EPG-Daten vorliegen.
+          {t("countryDetail.empty")}
         </p>
       </div>
     );
@@ -78,16 +78,16 @@ export async function CountryChannelsSection({
     <>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <h2 className="text-xl font-semibold tracking-tight">
-          Sender
+          {t("countryDetail.channelsTitle")}
           <span className="ml-2 text-sm font-normal text-[var(--muted-foreground)]">
-            · {formatNumber(totalCount)} gesamt
+            · {t("countryDetail.total", { count: formatNumber(totalCount) })}
           </span>
         </h2>
         <Link
           href={`/channels?country=${cc}`}
           className="text-sm font-medium text-[var(--primary)] hover:underline underline-offset-4"
         >
-          Alle durchsuchen
+          {t("countryDetail.searchAll")}
         </Link>
       </div>
 
@@ -96,9 +96,9 @@ export async function CountryChannelsSection({
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)]/60">
-                <th className="text-left p-3 font-medium">Name</th>
-                <th className="text-left p-3 font-medium">xmltv_id</th>
-                <th className="text-left p-3 font-medium">EPG</th>
+                <th className="text-left p-3 font-medium">{t("countryDetail.tableName")}</th>
+                <th className="text-left p-3 font-medium">{t("countryDetail.tableXmltvId")}</th>
+                <th className="text-left p-3 font-medium">{t("countryDetail.tableEpg")}</th>
               </tr>
             </thead>
             <tbody>
@@ -122,10 +122,10 @@ export async function CountryChannelsSection({
                     {ch.hasEpg ? (
                       <Badge variant="success">
                         <Check className="h-3 w-3 mr-1" aria-hidden />
-                        Ja
+                        {t("countryDetail.yes")}
                       </Badge>
                     ) : (
-                      <Badge variant="muted">—</Badge>
+                      <Badge variant="muted">{t("countryDetail.no")}</Badge>
                     )}
                   </td>
                 </tr>
@@ -138,10 +138,10 @@ export async function CountryChannelsSection({
       {totalPages > 1 && (
         <nav
           className="flex items-center justify-between gap-4 mt-6"
-          aria-label="Sender-Seiten"
+          aria-label={t("countryDetail.channelsTitle")}
         >
           <p className="text-sm text-[var(--muted-foreground)] tabular-nums">
-            Seite {safePage} von {totalPages} · {formatNumber(totalCount)} Sender
+            {t("countryDetail.pageInfo", { page: safePage, pages: totalPages, total: formatNumber(totalCount) })}
           </p>
           <div className="flex gap-2">
             {safePage > 1 ? (
@@ -150,11 +150,11 @@ export async function CountryChannelsSection({
                 className="inline-flex items-center gap-1 h-9 px-3 rounded-lg border border-[var(--border)] text-sm hover:bg-[var(--surface-muted)] transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden />
-                Zurück
+                {t("countryDetail.prev")}
               </Link>
             ) : (
               <span className="inline-flex items-center h-9 px-3 text-sm text-[var(--muted-foreground)] opacity-50">
-                Zurück
+                {t("countryDetail.prev")}
               </span>
             )}
             {safePage < totalPages ? (
@@ -162,7 +162,7 @@ export async function CountryChannelsSection({
                 href={`${pageBase}?page=${safePage + 1}`}
                 className="inline-flex items-center gap-1 h-9 px-3 rounded-lg border border-[var(--border)] text-sm hover:bg-[var(--surface-muted)] transition-colors"
               >
-                Weiter
+                {t("countryDetail.next")}
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </Link>
             ) : null}
