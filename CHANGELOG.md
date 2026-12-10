@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-10 — Playlist & country error localization
+
+### Changed
+- Localized country error page and playlist detail/world pages (DE/EN keys; other locales use EN fallback) instead of hardcoded German strings.
+- Playlist detail numbers use locale-neutral formatting helper.
+
 ## 2026-12-09 — Country detail localization
 
 ### Changed
