@@ -1,0 +1,31 @@
+{
+  "skills": [
+    "react-best-practices",
+    "prisma-client-api",
+    "test-driven-development",
+    "systematic-debugging",
+    "code-review",
+    "verifying-before-completion",
+    "writing-plans",
+    "codebase-design",
+    "reviewing-security",
+    "evolving-apis-and-schemas",
+    "supabase-postgres-best-practices",
+    "building-accessible-interfaces",
+    "frontend-design",
+    "reviewing-interface-quality"
+  ],
+  "rules": {
+    "always_use_skills": true,
+    "required_for": {
+      "react_changes": ["react-best-practices", "building-accessible-interfaces", "frontend-design", "reviewing-interface-quality"],
+      "database_changes": ["prisma-client-api", "supabase-postgres-best-practices", "evolving-apis-and-schemas"],
+      "api_changes": ["evolving-apis-and-schemas", "reviewing-security", "code-review"],
+      "new_features": ["writing-plans", "test-driven-development", "codebase-design"],
+      "bug_fixes": ["systematic-debugging", "test-driven-development", "verifying-before-completion"],
+      "security_reviews": ["reviewing-security", "code-review"],
+      "performance_issues": ["investigating-performance", "web-perf"],
+      "ui_reviews": ["reviewing-interface-quality", "emil-design-eng", "break-ui"]
+    }
+  }
+}

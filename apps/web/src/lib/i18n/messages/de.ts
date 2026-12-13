@@ -237,6 +237,13 @@ export const de = {
   "playlistDetail.open": "M3U öffnen",
   "nowPlaying.title": "Jetzt im TV",
   "nowPlaying.viewAll": "Alle anzeigen",
+  "common.copyUrl": "URL kopieren",
+  "common.copied": "Kopiert",
+  "home.statCountriesTotalSuffix": "unterstützt",
+  "home.formatXmltvDesc": "Standard-EPG-Feeds für IPTV-Apps, Jellyfin, Plex, Kodi und eigene Player.",
+  "home.formatRytecDesc": "Receiver-fertige Quellen für Enigma2 und kompatible Set-Top-Boxen.",
+  "home.formatM3uDesc": "Länder- und weltweite Playlisten mit tvg-id-Zuordnung zu passenden Programmdaten.",
+  "home.formatCountriesDesc": "{active} aktiv / {total} unterstützt — Feeds pro Land durchsuchen.",
   "home.ctaProgrammes": "Was läuft gerade?",
 } as const;
 

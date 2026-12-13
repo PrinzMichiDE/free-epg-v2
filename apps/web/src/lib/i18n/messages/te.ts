@@ -240,5 +240,12 @@ export const te = {
   "playlistDetail.open": "Open M3U",
   "nowPlaying.title": "On TV now",
   "nowPlaying.viewAll": "View all",
+  "common.copyUrl": "Copy URL",
+  "common.copied": "Copied",
+  "home.statCountriesTotalSuffix": "supported",
+  "home.formatXmltvDesc": "Standard EPG feeds for IPTV apps, Jellyfin, Plex, Kodi and custom players.",
+  "home.formatRytecDesc": "Receiver-ready sources for Enigma2 and compatible set-top box ecosystems.",
+  "home.formatM3uDesc": "Country and worldwide playlists with tvg-id mapping to matching programme data.",
+  "home.formatCountriesDesc": "{active} active / {total} supported — browse feeds per country.",
   "home.ctaProgrammes": "What's on now?",
 } as const;

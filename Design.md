@@ -131,11 +131,13 @@ All colors are CSS custom properties in `globals.css`. They follow a semantic na
 ### Utility Classes
 
 ```css
-.section-kicker    /* text-sm muted label above a heading */
-.section-title     /* font-serif text-2xl/3xl font-semibold */
-.link-arrow        /* text-sm foreground, hover accent */
+.section-title     /* font-serif text-2xl/3xl font-semibold — headings stand alone, no kicker above */
 .prose-docs        /* prose block: headings, paragraphs, code, pre */
 ```
+
+> **Anti-AI-slop:** no ALL-CAPS eyebrows over every heading, no `→` appended to links,
+> no gradient glows/tickers/fake chrome, no icon-in-a-box on every card, no arbitrary
+> px text sizes. Enforced rules: `AGENTS.md` → "Anti-AI-Slop Rules".
 
 ---
 
@@ -201,11 +203,11 @@ box-shadow: var(--shadow-sm)  /* none */
 | `ghost` | transparent | `--muted-foreground` | transparent |
 | `outline` | transparent | `--foreground` | `--border` |
 
-| Size | Height | Padding | Font Size |
-|------|--------|---------|-----------|
-| `sm` | 32px | px-3 | text-sm |
-| `md` | 36px | px-4 | text-sm |
-| `lg` | 40px | px-5 | text-sm |
+| Size | Min-height | Padding | Font Size |
+|------|------------|---------|-----------|
+| `sm` | 44px (touch target) | px-3 | text-sm |
+| `md` | 44px (touch target) | px-4 | text-sm |
+| `lg` | 44px (touch target) | px-5 | text-sm |
 
 **Rules:**
 - `rounded-sm` (4px radius) — never rounded
