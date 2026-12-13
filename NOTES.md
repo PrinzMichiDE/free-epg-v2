@@ -1,5 +1,11 @@
 # Notes
 
+## 2026-12-13 — Docker web build red on `7ab4b09`
+
+- `Docker Publish` (web job) failed for commit `7ab4b09` because the new `apps/web/src/app/api/channels/[xmltvId]/route.xml.ts` imported non-existent exports (`channels`, `epgDataDir` from `@/lib/epg-paths`) and used `eq` without importing it, so `next build` type-check failed.
+- Removed the broken route. It was redundant: `/api/epg/[country]` already serves raw XMLTV and `.gz`, and the route never built successfully.
+- CI did not catch it because CI runs package builds + web typecheck script but not the Next.js web build; only Docker Publish builds the web image.
+
 ## 2026-12-07 — Web build pre-existing failure
 
 - `npm run build -w @freeepg/web` (`next build`, Next 16.4.3 / Turbopack) fails during "Collecting page data" with `Failed to collect page data for /api/admin/audit` (and can surface on other admin API routes).

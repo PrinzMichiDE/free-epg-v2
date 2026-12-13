@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-13 — Fix Docker web build regression
+
+### Fixed
+- Removed an unused, broken channel XML route that failed `next build` type-checking and broke `Docker Publish` for the web image.
+- Documented the gap between CI checks and the Docker web build in `NOTES.md`.
+
 ## 2026-12-10 — Playlist & country error localization
 
 ### Changed
