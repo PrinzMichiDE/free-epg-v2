@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-13 — Localize the XML feed URL box
+
+### Fixed
+- The shared XML feed box (playlist and country pages) no longer hardcodes German copy; all labels and the copy-failure message come from the i18n catalog.
+- Copy success is announced to screen readers.
+- Removed a redundant 44px minimum height that conflicted with the shared button sizing.
+
 ## 2026-12-13 — Admin audit log hardening
 
 ### Fixed

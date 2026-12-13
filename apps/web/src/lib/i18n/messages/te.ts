@@ -263,4 +263,7 @@ export const te = {
   "home.formatM3uDesc": "Country and worldwide playlists with tvg-id mapping to matching programme data.",
   "home.formatCountriesDesc": "{active} active / {total} supported — browse feeds per country.",
   "home.ctaProgrammes": "What's on now?",
+  "common.open": "Open",
+  "xmlUrl.copyFailed": "Copy failed — select the URL above manually or use “Open”.",
+  "xmlUrl.copyLabel": "Copy {title} URL",
 } as const;

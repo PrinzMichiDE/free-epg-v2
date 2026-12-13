@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { absoluteUrl, copyToClipboard } from "@/lib/clipboard";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface XmlUrlBoxProps {
   url: string;
@@ -14,12 +15,9 @@ interface XmlUrlBoxProps {
   description?: string;
 }
 
-export function XmlUrlBox({
-  url,
-  gzipUrl,
-  title = "XMLTV Feed",
-  description,
-}: XmlUrlBoxProps) {
+export function XmlUrlBox({ url, gzipUrl, title, description }: XmlUrlBoxProps) {
+  const { t } = useI18n();
+  const heading = title ?? t("common.xmltv");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
 
@@ -41,7 +39,7 @@ export function XmlUrlBox({
   return (
     <Card className="hover:shadow-sm">
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle>{heading}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
 
@@ -50,28 +48,36 @@ export function XmlUrlBox({
       </code>
 
       {copyError && (
-        <p className="text-xs text-[var(--destructive)] mt-2">
-          Kopieren fehlgeschlagen — URL oben manuell markieren oder „Öffnen“ nutzen.
+        <p role="alert" className="text-xs text-[var(--destructive)] mt-2">
+          {t("xmlUrl.copyFailed")}
         </p>
       )}
 
       <div className="flex flex-wrap sm:flex-nowrap gap-2 mt-4">
-        <Button size="sm" onClick={copy} aria-label={`${title} URL kopieren`} className="flex-1 xs:flex-none min-h-[44px]">
+        <Button
+          size="sm"
+          onClick={copy}
+          aria-label={t("xmlUrl.copyLabel", { title: heading })}
+          className="flex-1 xs:flex-none"
+        >
           {copied ? (
             <>
               <Check className="h-4 w-4" aria-hidden />
-              Kopiert
+              {t("common.copied")}
             </>
           ) : (
             <>
               <Copy className="h-4 w-4" aria-hidden />
-              URL kopieren
+              {t("common.copyUrl")}
             </>
           )}
         </Button>
-        <ButtonLink href={displayPath} variant="outline" size="sm" className="flex-1 xs:flex-none min-h-[44px]">
+        <span className="sr-only" aria-live="polite">
+          {copied ? t("common.copied") : ""}
+        </span>
+        <ButtonLink href={displayPath} variant="outline" size="sm" className="flex-1 xs:flex-none">
           <ExternalLink className="h-4 w-4" aria-hidden />
-          Öffnen
+          {t("common.open")}
         </ButtonLink>
         <ButtonLink href={url} variant="outline" size="sm" download>
           <Download className="h-4 w-4" aria-hidden />

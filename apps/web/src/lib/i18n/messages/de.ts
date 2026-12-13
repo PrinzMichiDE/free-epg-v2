@@ -260,6 +260,9 @@ export const de = {
   "home.formatM3uDesc": "Länder- und weltweite Playlisten mit tvg-id-Zuordnung zu passenden Programmdaten.",
   "home.formatCountriesDesc": "{active} aktiv / {total} unterstützt — Feeds pro Land durchsuchen.",
   "home.ctaProgrammes": "Was läuft gerade?",
+  "common.open": "Öffnen",
+  "xmlUrl.copyFailed": "Kopieren fehlgeschlagen — URL oben manuell markieren oder „Öffnen“ nutzen.",
+  "xmlUrl.copyLabel": "{title}-URL kopieren",
 } as const;
 
 export type MessageKey = keyof typeof de;
