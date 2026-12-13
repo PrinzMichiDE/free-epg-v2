@@ -32,6 +32,15 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-13 — M3U review page resilience
+
+### Fixed
+- Missing, invalid, and expired M3U playlists now show a readable message instead of crashing the page or loading forever.
+- The match summary no longer shows `NaN%` for playlists without entries.
+- Match status is labelled in text instead of only symbols, so it is readable for screen readers and colour-blind users.
+- The review table scrolls sideways on small screens and long tvg names/IDs wrap instead of overflowing.
+- Review page strings moved into the i18n catalog; added helper tests for match rate and status buckets.
+
 ## 2026-12-13 — Localize the XML feed URL box
 
 ### Fixed

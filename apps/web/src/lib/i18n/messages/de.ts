@@ -263,6 +263,22 @@ export const de = {
   "common.open": "Öffnen",
   "xmlUrl.copyFailed": "Kopieren fehlgeschlagen — URL oben manuell markieren oder „Öffnen“ nutzen.",
   "xmlUrl.copyLabel": "{title}-URL kopieren",
+  "m3u.review.loading": "Playlist wird geladen …",
+  "m3u.review.loadError": "Die Playlist konnte nicht geladen werden. Bitte erneut versuchen.",
+  "m3u.review.notFound": "Diese Playlist wurde nicht gefunden.",
+  "m3u.review.expired": "Diese Playlist ist abgelaufen. Bitte neu hochladen.",
+  "m3u.review.backToMatcher": "← M3U Matcher",
+  "m3u.review.matchedSummary": "{matched}/{total} gematcht ({rate}%)",
+  "m3u.review.download": "Angereicherte M3U",
+  "m3u.review.colStatus": "Status",
+  "m3u.review.colName": "Name",
+  "m3u.review.colIdAlt": "tvg-ID alt",
+  "m3u.review.colIdMatched": "Neue tvg-ID",
+  "m3u.review.colConfidence": "Confidence",
+  "m3u.review.statusMatched": "Gematcht",
+  "m3u.review.statusUncertain": "Unsicher",
+  "m3u.review.statusUnmatched": "Kein Match",
+  "m3u.review.empty": "Diese Playlist enthält keine Einträge.",
 } as const;
 
 export type MessageKey = keyof typeof de;
