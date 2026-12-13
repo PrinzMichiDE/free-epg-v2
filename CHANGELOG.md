@@ -32,6 +32,15 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-13 — Admin audit log hardening
+
+### Fixed
+- Admin audit log now shows loading and error states instead of an empty table when the request fails, with a retry action.
+- Dates follow the selected interface language instead of a hardcoded `de-DE` format.
+- Added a screen-reader caption and column scopes to the audit table, and made long actor/action values wrap.
+- Audit metadata is now visible per entry behind a details disclosure.
+- Moved the audit page strings into the i18n catalog (German and English).
+
 ## 2026-12-13 — Fix home quick-start endpoints
 
 ### Fixed
