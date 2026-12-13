@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-13 — Fix home quick-start endpoints
+
+### Fixed
+- Home quick-start copy buttons now use the real public paths (`/api/epg/…`, `/api/epg/rytec/…`, `/api/playlists/…`) instead of broken legacy URLs.
+- Added a unit test for the sample endpoint paths.
+
 ## 2026-12-13 — Fix Docker web build regression
 
 ### Fixed

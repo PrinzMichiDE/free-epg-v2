@@ -7,6 +7,7 @@ import { SUPPORTED_EPG_COUNTRIES } from "@freeepg/epg-sources/constants";
 import { CountryCard } from "@/components/country/CountryCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { absoluteUrl, copyToClipboard } from "@/lib/clipboard";
+import { sampleEndpoints } from "@/lib/home-endpoints";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface CountryItem {
@@ -61,7 +62,7 @@ function EndpointRow({
         <button
           type="button"
           onClick={copy}
-          aria-label={`${t("common.copyUrl")}: ${fullUrl}`}
+          aria-label={copied ? t("common.copied") : `${t("common.copyUrl")}: ${fullUrl}`}
           title={copied ? t("common.copied") : t("common.copyUrl")}
           className="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)]/40 transition-colors cursor-pointer"
         >
@@ -71,10 +72,15 @@ function EndpointRow({
             <Copy className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
+        <span className="sr-only" aria-live="polite">
+          {copied ? t("common.copied") : ""}
+        </span>
       </div>
     </div>
   );
 }
+
+const EXAMPLE_ENDPOINTS = sampleEndpoints("de");
 
 function QuickStartPanel({
   title,
@@ -85,16 +91,17 @@ function QuickStartPanel({
   xmltvLabel: string;
   rytecLabel: string;
 }) {
+  const { t } = useI18n();
   return (
     <div className="surface-card p-4 sm:p-5">
       <div className="flex items-baseline justify-between gap-3 border-b border-[var(--border)] pb-3 mb-4">
         <h2 className="font-serif text-lg font-semibold text-[var(--foreground)]">{title}</h2>
-        <span className="font-mono text-xs text-[var(--muted-foreground)]">DE</span>
+        <span className="font-mono text-xs text-[var(--muted-foreground)]">{EXAMPLE_ENDPOINTS.countryLabel}</span>
       </div>
       <div className="space-y-4">
-        <EndpointRow label={xmltvLabel} value="/epg/de.xml.gz" hint="XMLTV + gzip" />
-        <EndpointRow label={rytecLabel} value="/rytec/rytecxmltvde.gz" hint="Enigma2 / Rytec" />
-        <EndpointRow label="M3U" value="/api/playlist/de.m3u" hint="tvg-id" />
+        <EndpointRow label={xmltvLabel} value={EXAMPLE_ENDPOINTS.xmltv} hint={t("home.endpointXmltvHint")} />
+        <EndpointRow label={rytecLabel} value={EXAMPLE_ENDPOINTS.rytec} hint={t("home.endpointRytecHint")} />
+        <EndpointRow label="M3U" value={EXAMPLE_ENDPOINTS.m3u} hint={t("home.endpointM3uHint")} />
       </div>
       <p className="mt-4 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
         Kodi · VLC · Jellyfin · Plex · Enigma2 · IPTV Smarters
