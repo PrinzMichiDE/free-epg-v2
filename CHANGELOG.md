@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Takedown form localization
+
+### Fixed
+- The takedown form is fully localized (German and English) and no longer mixes German labels with English API messages.
+- Required fields are announced to screen readers, and success/error messages use live regions.
+- Form controls now use the shared button and color tokens.
+
 ## 2026-12-14 — CI web typecheck
 
 ### Fixed

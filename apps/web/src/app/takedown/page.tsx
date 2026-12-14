@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import legal from "@/config/legal.json";
+import { Button } from "@/components/ui/Button";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 export default function TakedownPage() {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     requesterName: "",
     requesterEmail: "",
@@ -33,7 +36,7 @@ export default function TakedownPage() {
 
       if (res.ok) {
         setStatus("success");
-        setMessage(data.message || "Request submitted successfully.");
+        setMessage(t("takedown.success"));
         setFormData({
           requesterName: "",
           requesterEmail: "",
@@ -46,11 +49,11 @@ export default function TakedownPage() {
         });
       } else {
         setStatus("error");
-        setMessage(data.error || "Failed to submit request.");
+        setMessage(t("takedown.error"));
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setMessage("An error occurred. Please try again.");
+      setMessage(t("takedown.error"));
     }
   };
 
@@ -60,21 +63,20 @@ export default function TakedownPage() {
 
   return (
     <article className="page-shell py-10 sm:py-14 max-w-2xl">
-      <h1 className="font-serif text-3xl sm:text-4xl mb-4">Takedown-Anfrage</h1>
+      <h1 className="font-serif text-3xl sm:text-4xl mb-4">{t("takedown.title")}</h1>
       <p className="text-sm text-[var(--muted-foreground)] mb-8">
-        Verwenden Sie dieses Formular, um eine Entfernung rechtswidriger Inhalte zu beantragen.
-        Wir werden Ihre Anfrage schnellstmöglich bearbeiten.
+        {t("takedown.description")}
       </p>
 
       {status === "success" ? (
-        <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
-          <p className="text-green-800 dark:text-green-200">{message}</p>
+        <div role="status" className="rounded-sm border border-[var(--success)] p-4">
+          <p className="text-sm text-[var(--success)]">{message}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="requesterEmail" className="block text-sm font-medium mb-1">
-              E-Mail-Adresse <span className="text-red-500">*</span>
+              {t("takedown.email")} <span aria-hidden="true" className="text-[var(--destructive)]">*</span><span className="sr-only"> {t("common.required")}</span>
             </label>
             <input
               type="email"
@@ -89,7 +91,7 @@ export default function TakedownPage() {
 
           <div>
             <label htmlFor="requesterName" className="block text-sm font-medium mb-1">
-              Name
+              {t("takedown.name")}
             </label>
             <input
               type="text"
@@ -103,7 +105,7 @@ export default function TakedownPage() {
 
           <div>
             <label htmlFor="requesterOrg" className="block text-sm font-medium mb-1">
-              Organisation / Rechteinhaber
+              {t("takedown.org")}
             </label>
             <input
               type="text"
@@ -117,7 +119,7 @@ export default function TakedownPage() {
 
           <div>
             <label htmlFor="requestType" className="block text-sm font-medium mb-1">
-              Art der Anfrage <span className="text-red-500">*</span>
+              {t("takedown.requestType")} <span aria-hidden="true" className="text-[var(--destructive)]">*</span><span className="sr-only"> {t("common.required")}</span>
             </label>
             <select
               id="requestType"
@@ -127,15 +129,15 @@ export default function TakedownPage() {
               onChange={handleChange}
               className="w-full px-3 py-2 border border-[var(--border)] rounded bg-[var(--background)]"
             >
-              <option value="copyright">Urheberrechtsverletzung</option>
-              <option value="illegal">Illegale Inhalte</option>
-              <option value="other">Sonstiges</option>
+              <option value="copyright">{t("takedown.typeCopyright")}</option>
+              <option value="illegal">{t("takedown.typeIllegal")}</option>
+              <option value="other">{t("takedown.typeOther")}</option>
             </select>
           </div>
 
           <div>
             <label htmlFor="targetUrl" className="block text-sm font-medium mb-1">
-              Betroffene URL
+              {t("takedown.targetUrl")}
             </label>
             <input
               type="url"
@@ -150,7 +152,7 @@ export default function TakedownPage() {
 
           <div>
             <label htmlFor="description" className="block text-sm font-medium mb-1">
-              Beschreibung der Rechtsverletzung <span className="text-red-500">*</span>
+              {t("takedown.descriptionLabel")} <span aria-hidden="true" className="text-[var(--destructive)]">*</span><span className="sr-only"> {t("common.required")}</span>
             </label>
             <textarea
               id="description"
@@ -160,13 +162,13 @@ export default function TakedownPage() {
               value={formData.description}
               onChange={handleChange}
               className="w-full px-3 py-2 border border-[var(--border)] rounded bg-[var(--background)]"
-              placeholder="Bitte beschreiben Sie detailliert, warum die Inhalte entfernt werden sollten..."
+              placeholder={t("takedown.descriptionPlaceholder")}
             />
           </div>
 
           <div>
             <label htmlFor="signature" className="block text-sm font-medium mb-1">
-              Unterschrift / Bestätigung
+              {t("takedown.signature")}
             </label>
             <input
               type="text"
@@ -174,30 +176,26 @@ export default function TakedownPage() {
               name="signature"
               value={formData.signature}
               onChange={handleChange}
-              placeholder="Vollständiger Name zur Bestätigung"
+              placeholder={t("takedown.signaturePlaceholder")}
               className="w-full px-3 py-2 border border-[var(--border)] rounded bg-[var(--background)]"
             />
           </div>
 
           {status === "error" && (
-            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
-              <p className="text-red-800 dark:text-red-200 text-sm">{message}</p>
+            <div role="alert" className="rounded-sm border border-[var(--destructive)] p-3">
+              <p className="text-sm text-[var(--destructive)]">{message}</p>
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="px-6 py-2 bg-[var(--accent)] text-white rounded hover:opacity-90 disabled:opacity-50"
-          >
-            {status === "submitting" ? "Wird gesendet..." : "Anfrage senden"}
-          </button>
+          <Button type="submit" disabled={status === "submitting"}>
+            {status === "submitting" ? t("takedown.submitting") : t("takedown.submit")}
+          </Button>
         </form>
       )}
 
       {legal.takedown?.email && (
         <p className="mt-6 text-sm text-[var(--muted-foreground)]">
-          Alternativ können Sie auch eine E-Mail senden an: {legal.takedown.email}
+          {t("takedown.emailAlternative", { email: legal.takedown.email })}
         </p>
       )}
     </article>
