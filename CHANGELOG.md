@@ -32,6 +32,14 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Admin takedown requests
+
+### Fixed
+- Takedown request list and detail view are fully localized, including status labels and field names.
+- Added loading, empty and retryable error states for loading and status updates.
+- Replaced the custom overlay with a native `<dialog>` that restores focus to its trigger, and guards target URLs before rendering them as links.
+- Dates now use the selected locale, and table headers have proper scopes.
+
 ## 2026-12-14 — Admin health page
 
 ### Fixed
