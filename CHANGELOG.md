@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Localize player integration docs
+
+### Fixed
+- Dispatcharr, Emby/Jellyfin and Enigma2/Rytec documentation pages are fully localized instead of German-only.
+- Examples, URLs and code identifiers stay in the markup so the endpoint guard test keeps covering them.
+
 ## 2026-12-14 — Localize core documentation pages
 
 ### Fixed

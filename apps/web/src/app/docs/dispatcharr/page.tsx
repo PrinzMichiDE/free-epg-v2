@@ -1,50 +1,40 @@
-export default function DispatcharrDocsPage() {
+import { getServerT } from "@/lib/i18n/server";
+
+export default async function DispatcharrDocsPage() {
+  const { t } = await getServerT();
+
   return (
     <article>
-      <h1>Dispatcharr Integration</h1>
-      <p>
-        Dispatcharr erwartet Standard-XMLTV mit <code>channel</code>- und{" "}
-        <code>programme</code>-Elementen. FreeEPG liefert kompatible Dateien
-        mit korrekten Zeitstempeln und Kanal-IDs.
-      </p>
+      <h1>{t("docs.dispatcharr.title")}</h1>
+      <p>{t("docs.dispatcharr.intro")}</p>
 
-      <h2>EPG-Quelle hinzufügen</h2>
+      <h2>{t("docs.dispatcharr.addSource")}</h2>
       <ol>
-        <li>Dispatcharr → EPG → <strong>Add EPG</strong></li>
-        <li>Source Type: <strong>XMLTV</strong></li>
+        <li>{t("docs.dispatcharr.step1")}</li>
+        <li>{t("docs.dispatcharr.sourceType")}</li>
         <li>
-          URL: <code>https://free-epg.de/api/epg/de.xml.gz</code> (oder anderes
-          Land, z. B. <code>at.xml.gz</code>)
+          {t("docs.dispatcharr.urlLabel")}:{" "}
+          <code>https://free-epg.de/api/epg/de.xml.gz</code>{" "}
+          {t("docs.dispatcharr.urlHint", { country: "at.xml.gz" })}
         </li>
-        <li>Name: z. B. <code>FreeEPG DE</code></li>
+        <li>
+          {t("docs.dispatcharr.nameLabel")}:{" "}
+          {t("docs.dispatcharr.nameHint", { name: "FreeEPG DE" })}
+        </li>
       </ol>
 
-      <h2>Kanal-Zuordnung</h2>
-      <p>
-        Die <code>channel</code>-ID im XMLTV muss mit der <code>tvg-id</code>{" "}
-        in der M3U übereinstimmen. Für NDR nutzen viele Playlists die epg.pw-ID{" "}
-        <code>76748</code> — diese ist im FreeEPG-Feed enthalten.
-      </p>
-      <p>
-        Alternativ iptv-org-IDs wie <code>NDRFernsehen.de</code> oder{" "}
-        <code>ARD.de</code>. Prüfe die <code>tvg-id</code> in deiner M3U und
-        wähle im Dispatcharr-EPG-Manager den passenden Kanal.
-      </p>
+      <h2>{t("docs.dispatcharr.channelMapping")}</h2>
+      <p>{t("docs.dispatcharr.mapping1")}</p>
+      <p>{t("docs.dispatcharr.mapping2")}</p>
 
-      <h2>Zeitformat</h2>
-      <p>
-        FreeEPG schreibt deutsche Feeds in lokaler Wandzeit mit Offset, z. B.{" "}
-        <code>20260720122000 +0200</code> (MESZ). Das entspricht dem XMLTV-Standard
-        und wird von Dispatcharr korrekt geparst.
-      </p>
+      <h2>{t("docs.dispatcharr.timeFormat")}</h2>
+      <p>{t("docs.dispatcharr.timeText")}</p>
 
-      <h2>Tipps bei Problemen</h2>
+      <h2>{t("docs.dispatcharr.tips")}</h2>
       <ul>
-        <li>Gzip-URL (<code>.xml.gz</code>) bevorzugen — kleinerer Download</li>
-        <li>EPG nach FreeEPG-Updates neu laden (Cache: 1 Stunde)</li>
-        <li>
-          <code>tvg-id</code> exakt vergleichen (Groß-/Kleinschreibung, Punkte)
-        </li>
+        <li>{t("docs.dispatcharr.tip1")}</li>
+        <li>{t("docs.dispatcharr.tip2")}</li>
+        <li>{t("docs.dispatcharr.tip3")}</li>
       </ul>
     </article>
   );

@@ -1,68 +1,51 @@
 import Link from "next/link";
 import { BASE_URL } from "@/lib/utils";
+import { getServerT } from "@/lib/i18n/server";
 
-export default function Enigma2DocsPage() {
+export default async function Enigma2DocsPage() {
+  const { t } = await getServerT();
+
   return (
     <article>
-      <h1>Enigma2 / Rytec (EPGImport)</h1>
-      <p>
-        FreeEPG erzeugt beim EPG-Update automatisch Rytec-kompatible XMLTV-Dateien
-        (nach Kanal sortiert, Kategorie als Untertitel). Diese lassen sich direkt
-        mit dem EPGImport-Plugin importieren.
-      </p>
+      <h1>{t("docs.enigma2.title")}</h1>
+      <p>{t("docs.enigma2.intro")}</p>
 
-      <h2>Schnellstart</h2>
+      <h2>{t("docs.quickStart")}</h2>
       <ol>
+        <li>{t("docs.enigma2.step1")}</li>
         <li>
-          Plugin <strong>EPGImport</strong> installieren (OpenPLi, VTi, etc.)
-        </li>
-        <li>
-          Datei <code>freeepg.sources.xml</code> nach{" "}
-          <code>/etc/epgimport/</code> kopieren:
+          {t("docs.enigma2.step2")}
           <br />
           <code>{BASE_URL}/api/epg/rytec/sources</code>
         </li>
-        <li>
-          Gewünschte Länder-Quellen in EPGImport aktivieren (grüne Taste)
-        </li>
-        <li>
-          Manuellen Import starten (gelbe Taste) oder täglichen Import planen
-        </li>
+        <li>{t("docs.enigma2.step3")}</li>
+        <li>{t("docs.enigma2.step4")}</li>
       </ol>
 
-      <h2>Channel-Map anpassen</h2>
+      <h2>{t("docs.enigma2.channelMap")}</h2>
+      <p>{t("docs.enigma2.channelMapIntro")}</p>
       <p>
-        Die mitgelieferte Channel-Map enthält alle xmltv-IDs mit Platzhalter{" "}
-        <code>SERVICE_REF</code>. Ersetze diesen durch die Service-Referenz aus{" "}
-        <code>/etc/enigma2/lamedb</code> für jeden Sender, den du befüllen
-        willst.
-      </p>
-      <p>
-        Beispiel für Deutschland:{" "}
+        {t("docs.enigma2.example")}{" "}
         <code>{BASE_URL}/api/epg/rytec/channels/de.xml</code>
       </p>
-      <p>
-        Speichere die bearbeitete Datei lokal als{" "}
-        <code>custom.channels.xml</code> und passe in deiner{" "}
-        <code>freeepg.sources.xml</code> das <code>channels</code>-Attribut auf
-        den lokalen Pfad an.
-      </p>
+      <p>{t("docs.enigma2.saveMap")}</p>
 
-      <h2>Direkt-URLs pro Land</h2>
+      <h2>{t("docs.enigma2.directUrls")}</h2>
       <ul>
         <li>
-          Rytec EPG: <code>{BASE_URL}/api/epg/rytec/de.xml.gz</code>
+          {t("docs.enigma2.rytecLabel")} <code>{BASE_URL}/api/epg/rytec/de.xml.gz</code>
         </li>
         <li>
-          Standard XMLTV: <code>{BASE_URL}/api/epg/de.xml.gz</code> (Kodi, IPTV
-          Apps)
+          {t("docs.enigma2.xmltvLabel")} <code>{BASE_URL}/api/epg/de.xml.gz</code>{" "}
+          {t("docs.enigma2.xmltvHint")}
         </li>
       </ul>
 
       <p>
-        Siehe auch{" "}
-        <Link href="/docs/xmltv">XMLTV Format</Link> und{" "}
-        <Link href="/docs/kodi">Kodi Integration</Link>.
+        {t("docs.enigma2.seeAlso")}{" "}
+        <Link href="/docs/xmltv">{t("docs.xmltv.title")}</Link>{" "}
+        {t("docs.common.and")}{" "}
+        <Link href="/docs/kodi">{t("docs.kodi.title")}</Link>.
       </p>
     </article>
   );
