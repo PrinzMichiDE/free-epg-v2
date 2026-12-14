@@ -6,3 +6,15 @@ export function safeExternalHref(raw: string | null | undefined): string | undef
   const value = raw.trim();
   return isAllowedHttpUrl(value) ? value : undefined;
 }
+
+/** Returns a local redirect path, falling back to `/admin` for external input. */
+export function safeInternalPath(
+  raw: string | null | undefined,
+  fallback = "/admin"
+): string {
+  if (!raw) return fallback;
+  const value = raw.trim();
+  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  if (/[\\\u0000-\u001f]/.test(value)) return fallback;
+  return value;
+}

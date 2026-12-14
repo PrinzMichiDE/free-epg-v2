@@ -529,6 +529,13 @@ export const de = {
   "admin.dashboard.syncIptvOrg": "iptv-org synchronisieren",
   "admin.dashboard.triggerSuccess": "{job} wurde gestartet.",
   "admin.dashboard.triggerError": "{job} konnte nicht gestartet werden.",
+  "admin.login.title": "Admin-Login",
+  "admin.login.loading": "Login wird geladen …",
+  "admin.login.email": "E-Mail",
+  "admin.login.password": "Passwort",
+  "admin.login.submit": "Anmelden",
+  "admin.login.submitting": "Anmeldung läuft …",
+  "admin.login.error": "Anmeldung fehlgeschlagen. Bitte prüfe deine Zugangsdaten.",
 } as const;
 
 export type MessageKey = keyof typeof de;

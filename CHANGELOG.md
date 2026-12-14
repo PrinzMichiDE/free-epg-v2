@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Admin login form
+
+### Fixed
+- Admin login form is localized and uses real `<label>` elements instead of placeholders.
+- Sign-in now reports failures in an alert and disables the submit button while in progress.
+- `callbackUrl` is restricted to a local path before navigation; the loading fallback is localized too.
+
 ## 2026-12-14 — Admin dashboard
 
 ### Fixed

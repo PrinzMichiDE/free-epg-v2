@@ -532,4 +532,11 @@ export const bn = {
   "admin.dashboard.syncIptvOrg": "Sync iptv-org",
   "admin.dashboard.triggerSuccess": "{job} was started.",
   "admin.dashboard.triggerError": "{job} could not be started.",
+  "admin.login.title": "Admin login",
+  "admin.login.loading": "Loading login …",
+  "admin.login.email": "Email",
+  "admin.login.password": "Password",
+  "admin.login.submit": "Sign in",
+  "admin.login.submitting": "Signing in …",
+  "admin.login.error": "Sign-in failed. Please check your credentials.",
 } as const;
