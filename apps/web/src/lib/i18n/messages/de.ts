@@ -352,6 +352,10 @@ export const de = {
   "docs.m3u.step4": "Angereicherte M3U herunterladen",
   "docs.m3u.step5": "EPG-URL im Player eintragen",
   "docs.m3u.output": "Ausgabe",
+  "common.theme": "Theme",
+  "theme.light": "Hell",
+  "theme.dark": "Dunkel",
+  "theme.system": "System",
 } as const;
 
 export type MessageKey = keyof typeof de;

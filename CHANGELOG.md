@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Theme toggle accessibility
+
+### Fixed
+- Theme toggle labels are localized and the icons are hidden from screen readers.
+- The button now meets the 44px touch-target size.
+- Removed an unused system-theme check from the toggle component.
+
 ## 2026-12-14 — Localize docs navigation and M3U guide
 
 ### Fixed

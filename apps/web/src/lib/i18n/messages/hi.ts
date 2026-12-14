@@ -355,4 +355,8 @@ export const hi = {
   "docs.m3u.step4": "Download the enriched M3U",
   "docs.m3u.step5": "Enter the EPG URL in your player",
   "docs.m3u.output": "Output",
+  "common.theme": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "theme.system": "System",
 } as const;
