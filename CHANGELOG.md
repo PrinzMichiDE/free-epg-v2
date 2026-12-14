@@ -32,6 +32,11 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — i18n catalog tests
+
+### Fixed
+- Added regression tests that every locale defines every message key and that interpolation and fallbacks work.
+
 ## 2026-12-14 — Takedown form localization
 
 ### Fixed
