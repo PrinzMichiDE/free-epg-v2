@@ -1,11 +1,12 @@
-export default function XmltvDocsPage() {
+import { getServerT } from "@/lib/i18n/server";
+
+export default async function XmltvDocsPage() {
+  const { t } = await getServerT();
+
   return (
     <article>
-      <h1>XMLTV Format</h1>
-      <p>
-        XMLTV ist der de-facto Standard für elektronische Programmführer. FreeEPG
-        liefert XMLTV 0.1 kompatible Dateien.
-      </p>
+      <h1>{t("docs.xmltv.title")}</h1>
+      <p>{t("docs.xmltv.intro")}</p>
       <pre className="font-mono text-sm bg-[var(--card)] p-4 rounded-lg overflow-x-auto">{`<?xml version="1.0" encoding="UTF-8"?>
 <tv generator-info-name="FreeEPG">
   <channel id="ARD.de">

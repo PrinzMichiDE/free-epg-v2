@@ -1,27 +1,47 @@
-export default function DocsPage() {
+import Link from "next/link";
+import { getServerT } from "@/lib/i18n/server";
+
+export default async function DocsPage() {
+  const { t } = await getServerT();
+
   return (
     <article>
-      <h1>Dokumentation</h1>
-      <p>
-        FreeEPG stellt weltweite EPG-Daten im XMLTV- und Rytec-Format bereit.
-        Diese Dokumentation erklärt Integration in IPTV-Player, Enigma2 und die
-        API-Nutzung.
-      </p>
-      <h2>Schnellstart</h2>
+      <h1>{t("docs.title")}</h1>
+      <p>{t("docs.intro")}</p>
+      <h2>{t("docs.quickStart")}</h2>
       <ol>
-        <li>Land wählen auf der Startseite</li>
-        <li>XMLTV- oder Rytec-URL kopieren (z.B. <code>/api/epg/de.xml.gz</code>)</li>
-        <li>URL in IPTV-Player oder EPGImport als EPG-Quelle eintragen</li>
+        <li>{t("docs.quickStart.step1")}</li>
+        <li>
+          {t("docs.quickStart.step2")} <code>/api/epg/de.xml.gz</code>)
+        </li>
+        <li>{t("docs.quickStart.step3")}</li>
       </ol>
-      <h2>Endpunkte</h2>
+      <h2>{t("docs.endpoints")}</h2>
       <ul>
-        <li><code>GET /api/epg/de.xml</code> — XMLTV für Deutschland</li>
-        <li><code>GET /api/epg/de.xml.gz</code> — XMLTV gzip-komprimiert</li>
-        <li><code>GET /api/epg/rytec/de.xml.gz</code> — Rytec für Enigma2</li>
-        <li>Integration: <a href="/docs/dispatcharr">Dispatcharr</a>, <a href="/docs/emby">Emby/Jellyfin</a>, <a href="/docs/kodi">Kodi</a></li>
-        <li><code>GET /api/epg/rytec/sources</code> — EPGImport sources.xml</li>
-        <li><code>GET /api/epg</code> — Global Lite Feed</li>
-        <li><code>POST /api/m3u/upload</code> — M3U hochladen & matchen</li>
+        <li>
+          <code>GET /api/epg/de.xml</code> — {t("docs.endpoints.xmltvDe")}
+        </li>
+        <li>
+          <code>GET /api/epg/de.xml.gz</code> — {t("docs.endpoints.xmltvGzip")}
+        </li>
+        <li>
+          <code>GET /api/epg/rytec/de.xml.gz</code> — {t("docs.endpoints.rytec")}
+        </li>
+        <li>
+          {t("docs.endpoints.integrations")}:{" "}
+          <Link href="/docs/dispatcharr">Dispatcharr</Link>,{" "}
+          <Link href="/docs/emby">Emby / Jellyfin</Link>,{" "}
+          <Link href="/docs/kodi">Kodi</Link>
+        </li>
+        <li>
+          <code>GET /api/epg/rytec/sources</code> — {t("docs.endpoints.sources")}
+        </li>
+        <li>
+          <code>GET /api/epg</code> — {t("docs.endpoints.global")}
+        </li>
+        <li>
+          <code>POST /api/m3u/upload</code> — {t("docs.endpoints.m3uUpload")}
+        </li>
       </ul>
     </article>
   );

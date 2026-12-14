@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Localize core documentation pages
+
+### Fixed
+- The docs overview, XMLTV, Kodi and API reference pages no longer hardcode German copy; they use the shared translations.
+- Internal documentation links use Next.js `Link`, and API tables have proper column headers.
+
 ## 2026-12-14 — Documentation endpoint check
 
 ### Fixed
