@@ -41,6 +41,7 @@ jobs:
           npm run typecheck -w @freeepg/db
           npm run typecheck -w @freeepg/epg-core
           npm run typecheck -w @freeepg/worker
+          npm run typecheck -w @freeepg/web
 
       - name: Test
         run: |

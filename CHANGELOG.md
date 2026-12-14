@@ -32,6 +32,11 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — CI web typecheck
+
+### Fixed
+- CI now typechecks the web workspace, so TypeScript regressions in app routes are caught before the Docker build.
+
 ## 2026-12-14 — Search error states
 
 ### Fixed
