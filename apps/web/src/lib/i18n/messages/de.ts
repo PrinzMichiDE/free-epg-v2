@@ -514,6 +514,21 @@ export const de = {
   "admin.takedowns.signature": "Signatur",
   "admin.takedowns.action": "Maßnahme",
   "admin.takedowns.saveError": "Status konnte nicht aktualisiert werden.",
+  "admin.dashboard.loading": "Dashboard wird geladen …",
+  "admin.dashboard.redirecting": "Weiterleitung zum Login …",
+  "admin.dashboard.title": "Admin Dashboard",
+  "admin.dashboard.navLabel": "Admin-Bereiche",
+  "admin.dashboard.loadError": "Dashboard-Daten konnten nicht geladen werden.",
+  "admin.dashboard.channels": "Kanäle",
+  "admin.dashboard.withEpg": "Mit EPG",
+  "admin.dashboard.coverage": "Abdeckung",
+  "admin.dashboard.failedJobs": "Fehlerhafte Jobs",
+  "admin.dashboard.refresh": "EPG aktualisieren",
+  "admin.dashboard.refreshDe": "DE aktualisieren",
+  "admin.dashboard.refreshAll": "Alle Länder aktualisieren",
+  "admin.dashboard.syncIptvOrg": "iptv-org synchronisieren",
+  "admin.dashboard.triggerSuccess": "{job} wurde gestartet.",
+  "admin.dashboard.triggerError": "{job} konnte nicht gestartet werden.",
 } as const;
 
 export type MessageKey = keyof typeof de;

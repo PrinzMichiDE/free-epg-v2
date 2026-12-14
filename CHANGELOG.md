@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Admin dashboard
+
+### Fixed
+- Admin dashboard labels and job triggers are localized instead of hard-coded German.
+- Dashboard now shows loading, error and retry states, and announces job trigger results.
+- Stats use the selected locale for number formatting; navigation is a labelled `<nav>` and actions use the shared button component.
+
 ## 2026-12-14 — Admin takedown requests
 
 ### Fixed
