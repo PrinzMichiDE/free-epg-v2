@@ -470,6 +470,23 @@ export const de = {
   "admin.analytics.apiRequests": "API-Requests ({days} Tage)",
   "admin.analytics.topCountries": "Top-Länder (API)",
   "admin.analytics.chartLabel": "API-Requests nach Land",
+  "admin.health.title": "Systemstatus",
+  "admin.health.refresh": "Aktualisieren",
+  "admin.health.loading": "Systemstatus wird geladen …",
+  "admin.health.empty": "Keine Statusdaten vorhanden.",
+  "admin.health.loadError": "Systemstatus konnte nicht geladen werden.",
+  "admin.health.healthy": "Gesund",
+  "admin.health.degraded": "Beeinträchtigt",
+  "admin.health.lastChecked": "Zuletzt geprüft: {time}",
+  "admin.health.ready": "Betriebsbereit",
+  "admin.health.deploymentInfo": "Deployment-Info",
+  "admin.health.appVersion": "App-Version",
+  "admin.health.gitSha": "Git-SHA",
+  "admin.health.epgVersion": "EPG Output Version",
+  "admin.health.environment": "Umgebung",
+  "admin.health.active": "aktiv",
+  "admin.health.inactive": "deaktiviert",
+  "admin.health.buildTime": "Build-Zeit",
 } as const;
 
 export type MessageKey = keyof typeof de;

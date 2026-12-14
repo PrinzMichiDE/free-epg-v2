@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Admin health page
+
+### Fixed
+- System health page is localized, including status labels, deployment fields and timestamps.
+- Added loading, empty and retryable error states; refresh uses the shared button.
+- Removed duplicated fetch logic and the hard-coded German error message.
+
 ## 2026-12-14 — Admin jobs and analytics states
 
 ### Fixed
