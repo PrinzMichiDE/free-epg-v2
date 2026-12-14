@@ -3,33 +3,36 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const sections = [
-  { href: "/docs", title: "Übersicht" },
-  { href: "/docs/xmltv", title: "XMLTV Format" },
-  { href: "/docs/m3u", title: "M3U + tvg-id" },
-  { href: "/docs/kodi", title: "Kodi Integration" },
-  { href: "/docs/dispatcharr", title: "Dispatcharr" },
-  { href: "/docs/emby", title: "Emby / Jellyfin" },
-  { href: "/docs/enigma2", title: "Enigma2 / Rytec" },
-  { href: "/docs/api", title: "API Referenz" },
-];
+  { href: "/docs", key: "docs.overview" },
+  { href: "/docs/xmltv", key: "docs.xmltvFormat" },
+  { href: "/docs/m3u", key: "docs.m3uTitle" },
+  { href: "/docs/kodi", key: "docs.kodiIntegration" },
+  { href: "/docs/dispatcharr", key: "docs.dispatcharr" },
+  { href: "/docs/emby", key: "docs.embyJellyfin" },
+  { href: "/docs/enigma2", key: "docs.enigma2Rytec" },
+  { href: "/docs/api", key: "docs.apiReference" },
+] as const;
 
 export default function DocsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { t } = useI18n();
+
   return (
     <div className="page-shell py-10 sm:py-14 flex flex-col lg:flex-row gap-10 lg:gap-14">
       <aside className="lg:w-56 shrink-0">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-4">
-          Dokumentation
+        <p className="text-xs font-semibold tracking-wider text-[var(--muted-foreground)] mb-4">
+          {t("docs.navigation")}
         </p>
-        <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0" aria-label="Docs Navigation">
-          {sections.map((s) => (
-            <DocsNavLink key={s.href} href={s.href}>
-              {s.title}
+        <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0" aria-label={t("docs.navigation")}>
+          {sections.map((section) => (
+            <DocsNavLink key={section.href} href={section.href}>
+              {t(section.key)}
             </DocsNavLink>
           ))}
         </nav>

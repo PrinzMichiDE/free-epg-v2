@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Localize docs navigation and M3U guide
+
+### Fixed
+- Documentation navigation labels and the M3U setup guide are translated instead of German-only.
+- Removed the decorative uppercase treatment from the docs sidebar label.
+
 ## 2026-12-14 — i18n catalog tests
 
 ### Fixed

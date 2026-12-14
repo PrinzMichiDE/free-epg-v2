@@ -335,6 +335,23 @@ export const de = {
   "takedown.success": "Anfrage übermittelt. Wir prüfen sie und melden uns schnellstmöglich.",
   "takedown.error": "Die Anfrage konnte nicht übermittelt werden. Bitte erneut versuchen.",
   "takedown.emailAlternative": "Alternativ können Sie eine E-Mail senden an: {email}",
+  "docs.navigation": "Dokumentation",
+  "docs.overview": "Übersicht",
+  "docs.xmltvFormat": "XMLTV-Format",
+  "docs.m3uTitle": "M3U + tvg-id",
+  "docs.kodiIntegration": "Kodi-Integration",
+  "docs.dispatcharr": "Dispatcharr",
+  "docs.embyJellyfin": "Emby / Jellyfin",
+  "docs.enigma2Rytec": "Enigma2 / Rytec",
+  "docs.apiReference": "API-Referenz",
+  "docs.m3u.intro": "Lade deine M3U-Playlist hoch — FreeEPG passt die tvg-id-Attribute automatisch an unseren EPG-Katalog an.",
+  "docs.m3u.steps": "Schritte",
+  "docs.m3u.step1": "Gehe zum",
+  "docs.m3u.step2": "Datei hochladen oder URL eingeben",
+  "docs.m3u.step3": "Matches prüfen (grün/gelb/rot)",
+  "docs.m3u.step4": "Angereicherte M3U herunterladen",
+  "docs.m3u.step5": "EPG-URL im Player eintragen",
+  "docs.m3u.output": "Ausgabe",
 } as const;
 
 export type MessageKey = keyof typeof de;
