@@ -14,7 +14,7 @@ import { formatNumber } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function WorldPlaylistPage() {
-  const { t } = await getServerT();
+  const { t, locale } = await getServerT();
   let world: Awaited<ReturnType<typeof getWorldPlaylistMeta>> | null = null;
 
   try {
@@ -54,9 +54,9 @@ export default async function WorldPlaylistPage() {
             </h1>
             <p className="text-[var(--muted-foreground)] mt-1 text-sm">
               {t("playlistWorld.summary", {
-                countries: formatNumber(world.countryCount),
-                channels: formatNumber(world.channelCount),
-                max: formatNumber(WORLD_PLAYLIST_MAX_ENTRIES),
+                countries: formatNumber(world.countryCount, locale),
+                channels: formatNumber(world.channelCount, locale),
+                max: formatNumber(WORLD_PLAYLIST_MAX_ENTRIES, locale),
               })}
             </p>
           </div>

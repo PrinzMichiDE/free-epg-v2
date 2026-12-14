@@ -136,7 +136,7 @@ export function ProgrammesPageClient() {
         </div>
         {!loading && (
           <p className="text-sm text-[var(--muted-foreground)] tabular-nums pt-2">
-            {t("programmes.resultsCount", { count: formatNumber(total) })}
+            {t("programmes.resultsCount", { count: formatNumber(total, locale) })}
           </p>
         )}
       </header>

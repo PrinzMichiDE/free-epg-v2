@@ -13,7 +13,7 @@ interface WorldPlaylistCardProps {
 }
 
 export function WorldPlaylistCard({ playlist, className }: WorldPlaylistCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <article
@@ -31,13 +31,13 @@ export function WorldPlaylistCard({ playlist, className }: WorldPlaylistCardProp
             <Badge variant="success">{t("world.badge")}</Badge>
           </div>
           <p className="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-            {t("world.desc", { countries: formatNumber(playlist.countryCount) })}
+            {t("world.desc", { countries: formatNumber(playlist.countryCount, locale) })}
           </p>
           <p className="text-xs font-mono text-[var(--muted-foreground)] mt-2 tabular-nums">
             {t("world.stats", {
-              countries: formatNumber(playlist.countryCount),
-              channels: formatNumber(playlist.channelCount),
-              limit: formatNumber(playlist.entryLimit),
+              countries: formatNumber(playlist.countryCount, locale),
+              channels: formatNumber(playlist.channelCount, locale),
+              limit: formatNumber(playlist.entryLimit, locale),
             })}
           </p>
         </div>

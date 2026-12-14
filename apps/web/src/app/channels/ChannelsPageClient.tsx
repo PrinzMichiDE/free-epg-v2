@@ -20,7 +20,7 @@ interface Channel {
 }
 
 export default function ChannelsPageClient() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -124,7 +124,7 @@ export default function ChannelsPageClient() {
         </div>
         {!loading && (
           <p className="text-sm text-[var(--muted-foreground)] tabular-nums">
-            {t("channels.resultsCount", { count: formatNumber(total) })}
+            {t("channels.resultsCount", { count: formatNumber(total, locale) })}
           </p>
         )}
       </header>

@@ -20,7 +20,7 @@ export async function CountryChannelsSection({
   countryCode: cc,
   page,
 }: CountryChannelsSectionProps) {
-  const { t } = await getServerT();
+  const { t, locale } = await getServerT();
   let countryChannels: (typeof channels.$inferSelect)[] = [];
   let totalCount = 0;
   let loadError = false;
@@ -80,7 +80,7 @@ export async function CountryChannelsSection({
         <h2 className="text-xl font-semibold tracking-tight">
           {t("countryDetail.channelsTitle")}
           <span className="ml-2 text-sm font-normal text-[var(--muted-foreground)]">
-            · {t("countryDetail.total", { count: formatNumber(totalCount) })}
+            · {t("countryDetail.total", { count: formatNumber(totalCount, locale) })}
           </span>
         </h2>
         <Link
@@ -141,7 +141,7 @@ export async function CountryChannelsSection({
           aria-label={t("countryDetail.channelsTitle")}
         >
           <p className="text-sm text-[var(--muted-foreground)] tabular-nums">
-            {t("countryDetail.pageInfo", { page: safePage, pages: totalPages, total: formatNumber(totalCount) })}
+            {t("countryDetail.pageInfo", { page: safePage, pages: totalPages, total: formatNumber(totalCount, locale) })}
           </p>
           <div className="flex gap-2">
             {safePage > 1 ? (

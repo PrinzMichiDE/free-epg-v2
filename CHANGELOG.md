@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Locale-aware formatting
+
+### Fixed
+- Channel, playlist and country counts now use the selected locale instead of always formatting as German.
+- Last-update dates follow the selected locale; invalid date values render a dash instead of throwing.
+
 ## 2026-12-14 — Admin login form
 
 ### Fixed

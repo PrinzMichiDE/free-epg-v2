@@ -26,7 +26,7 @@ export function PlaylistCard({
   hasEpg,
   m3uUrl,
 }: PlaylistCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <article className="surface-card p-4 flex flex-col gap-3 hover:border-[var(--foreground)]/25 transition-colors">
@@ -38,8 +38,8 @@ export function PlaylistCard({
             <p className="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">
               {code} ·{" "}
               {t("card.playlistMeta", {
-                channels: formatNumber(channelCount),
-                streams: formatNumber(streamCount),
+                channels: formatNumber(channelCount, locale),
+                streams: formatNumber(streamCount, locale),
               })}
             </p>
           </div>

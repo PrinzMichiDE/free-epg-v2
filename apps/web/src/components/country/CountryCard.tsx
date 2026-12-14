@@ -25,7 +25,7 @@ export function CountryCard({
   xmlUrl,
   rytecGzipUrl,
 }: CountryCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const xmlGzipUrl = xmlUrl.endsWith(".xml") ? `${xmlUrl}.gz` : xmlUrl;
 
   return (
@@ -36,7 +36,7 @@ export function CountryCard({
           <div className="min-w-0">
             <h3 className="font-medium text-base truncate">{getCountryName(code)}</h3>
             <p className="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">
-              {code} · {t("card.channels", { count: formatNumber(channelCount) })}
+              {code} · {t("card.channels", { count: formatNumber(channelCount, locale) })}
             </p>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function CountryCard({
 
       {lastUpdate && (
         <p className="text-xs text-[var(--muted-foreground)]">
-          {t("common.updated", { date: formatDate(lastUpdate) })}
+          {t("common.updated", { date: formatDate(lastUpdate, locale) })}
         </p>
       )}
 

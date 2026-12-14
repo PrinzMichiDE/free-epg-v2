@@ -5,16 +5,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatNumber(n: number): string {
-  return new Intl.NumberFormat("de-DE").format(n);
+export function formatNumber(n: number, locale = "de-DE"): string {
+  return new Intl.NumberFormat(locale).format(n);
 }
 
-export function formatDate(d: Date | string | null): string {
+export function formatDate(d: Date | string | null, locale = "de-DE"): string {
   if (!d) return "—";
-  return new Intl.DateTimeFormat("de-DE", {
+  const date = new Date(d);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(new Date(d));
+  }).format(date);
 }
 
 export const BASE_URL =

@@ -20,7 +20,7 @@ export default async function PlaylistDetailPage({
 }: {
   params: Promise<{ code: string }>;
 }) {
-  const { t } = await getServerT();
+  const { t, locale } = await getServerT();
   const { code } = await params;
   const cc = code.toUpperCase();
 
@@ -57,8 +57,8 @@ export default async function PlaylistDetailPage({
             <p className="text-[var(--muted-foreground)] mt-1 font-mono text-sm">
               {t("playlistDetail.summary", {
                 code: cc,
-                channels: formatNumber(playlist.channelCount),
-                streams: formatNumber(playlist.streamCount),
+                channels: formatNumber(playlist.channelCount, locale),
+                streams: formatNumber(playlist.streamCount, locale),
               })}
             </p>
           </div>
