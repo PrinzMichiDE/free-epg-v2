@@ -450,6 +450,9 @@ export const de = {
   "docs.enigma2.xmltvHint": "(Kodi, IPTV-Apps)",
   "docs.enigma2.seeAlso": "Siehe auch",
   "docs.common.and": "und",
+  "footer.imprint": "Impressum",
+  "footer.privacy": "Datenschutz",
+  "footer.takedown": "Takedown",
 } as const;
 
 export type MessageKey = keyof typeof de;

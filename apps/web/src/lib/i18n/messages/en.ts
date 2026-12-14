@@ -450,4 +450,7 @@ export const en = {
   "docs.enigma2.xmltvHint": "(Kodi, IPTV apps)",
   "docs.enigma2.seeAlso": "See also",
   "docs.common.and": "and",
+  "footer.imprint": "Imprint",
+  "footer.privacy": "Privacy policy",
+  "footer.takedown": "Takedown",
 } as const;

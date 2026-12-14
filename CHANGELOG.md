@@ -32,6 +32,11 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Footer legal links
+
+### Fixed
+- Footer legal links use translated labels instead of fixed German text.
+
 ## 2026-12-14 — Localize player integration docs
 
 ### Fixed

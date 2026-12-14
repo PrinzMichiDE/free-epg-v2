@@ -12,10 +12,10 @@ const footerLinks: { href: string; labelKey?: MessageKey; label?: string }[] = [
   { href: "/countries", labelKey: "footer.countryFeeds" },
 ];
 
-const legalLinks = [
-  { href: "/impressum", label: "Impressum" },
-  { href: "/datenschutz", label: "Datenschutz" },
-  { href: "/takedown", label: "Takedown" },
+const legalLinks: { href: string; labelKey: MessageKey }[] = [
+  { href: "/impressum", labelKey: "footer.imprint" },
+  { href: "/datenschutz", labelKey: "footer.privacy" },
+  { href: "/takedown", labelKey: "footer.takedown" },
 ];
 
 export function Footer({ versionSlot }: { versionSlot: ReactNode }) {
@@ -87,7 +87,7 @@ export function Footer({ versionSlot }: { versionSlot: ReactNode }) {
                 href={link.href}
                 className="hover:text-[var(--accent)] transition-colors"
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
           </div>
