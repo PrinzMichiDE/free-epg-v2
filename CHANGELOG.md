@@ -32,6 +32,14 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Custom list builder feedback
+
+### Fixed
+- Channel search and list saving now show loading, empty, and error states instead of failing silently.
+- Selected channels can be removed, and inputs have proper labels plus touch-sized controls.
+- The saved EPG URL is absolute and copyable, with success/error feedback.
+- All list builder copy is localized (German and English).
+
 ## 2026-12-14 — Localize EPG feed panel
 
 ### Fixed

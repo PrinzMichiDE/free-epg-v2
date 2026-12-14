@@ -297,6 +297,23 @@ export const de = {
   "epgFeeds.setupGuide": "Setup-Anleitung",
   "epgFeeds.channelTemplate": "Channel-Map-Vorlage ({country})",
   "epgFeeds.sources": "sources.xml (alle Länder)",
+  "listBuilder.title": "Eigene Liste erstellen",
+  "listBuilder.defaultName": "Meine Liste",
+  "listBuilder.nameLabel": "Listenname",
+  "listBuilder.searchLabel": "Sender suchen",
+  "listBuilder.searchPlaceholder": "Nach Name oder tvg-ID suchen …",
+  "listBuilder.searchButton": "Suchen",
+  "listBuilder.searching": "Suche …",
+  "listBuilder.searchError": "Sendersuche fehlgeschlagen. Bitte erneut versuchen.",
+  "listBuilder.searchEmpty": "Keine Sender gefunden.",
+  "listBuilder.addChannel": "{name} hinzufügen",
+  "listBuilder.selectedTitle": "Ausgewählt ({count})",
+  "listBuilder.emptySelection": "Noch keine Sender ausgewählt.",
+  "listBuilder.removeChannel": "{name} entfernen",
+  "listBuilder.save": "Liste speichern",
+  "listBuilder.saving": "Speichere …",
+  "listBuilder.saveError": "Die Liste konnte nicht gespeichert werden. Bitte erneut versuchen.",
+  "listBuilder.epgUrl": "EPG-URL",
 } as const;
 
 export type MessageKey = keyof typeof de;
