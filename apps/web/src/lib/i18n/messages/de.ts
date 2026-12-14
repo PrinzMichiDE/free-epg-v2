@@ -314,6 +314,7 @@ export const de = {
   "listBuilder.saving": "Speichere …",
   "listBuilder.saveError": "Die Liste konnte nicht gespeichert werden. Bitte erneut versuchen.",
   "listBuilder.epgUrl": "EPG-URL",
+  "common.loadError": "Inhalte konnten nicht geladen werden.",
 } as const;
 
 export type MessageKey = keyof typeof de;

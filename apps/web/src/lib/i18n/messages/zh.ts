@@ -316,4 +316,5 @@ export const zh = {
   "listBuilder.saving": "Saving …",
   "listBuilder.saveError": "The list could not be saved. Please try again.",
   "listBuilder.epgUrl": "EPG URL",
+  "common.loadError": "Content could not be loaded.",
 } as const;

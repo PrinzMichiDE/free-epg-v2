@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Search error states
+
+### Fixed
+- Channel and programme searches now show a localized error with a retry button when the API fails, instead of silently showing an empty result list.
+- Added a reusable `LoadError` component for list-style pages.
+
 ## 2026-12-14 — Custom list builder feedback
 
 ### Fixed

@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Check, Radio, Search, SlidersHorizontal, X } from "lucide-react";
 import { CountryFlag } from "@/components/country/CountryFlag";
+import { LoadError } from "@/components/ui/LoadError";
 import { getCountryName } from "@/lib/countries";
 import { cn, formatNumber } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/I18nProvider";
@@ -33,6 +34,7 @@ export default function ChannelsPageClient() {
   const [hasEpg, setHasEpg] = useState(epgFromUrl);
   const [channels, setChannels] = useState<Channel[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [page, setPage] = useState(pageFromUrl);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
@@ -63,6 +65,7 @@ export default function ChannelsPageClient() {
 
   const search = useCallback(async () => {
     setLoading(true);
+    setError(false);
     try {
       const params = new URLSearchParams();
       if (q.trim()) params.set("q", q.trim());
@@ -70,6 +73,7 @@ export default function ChannelsPageClient() {
       if (hasEpg) params.set("hasEpg", "1");
       params.set("page", String(page));
       const res = await fetch(`/api/channels?${params}`);
+      if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       setChannels(data.channels ?? []);
       setTotalPages(data.pagination?.pages ?? 1);
@@ -78,6 +82,7 @@ export default function ChannelsPageClient() {
       setChannels([]);
       setTotalPages(1);
       setTotal(0);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -193,7 +198,9 @@ export default function ChannelsPageClient() {
         </div>
       </div>
 
-      {loading ? (
+      {error ? (
+        <LoadError message={t("common.loadError")} onRetry={() => void search()} />
+      ) : loading ? (
         <div className="space-y-2" aria-busy="true" aria-live="polite">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="h-[74px] rounded-lg bg-[var(--border)] animate-pulse" />

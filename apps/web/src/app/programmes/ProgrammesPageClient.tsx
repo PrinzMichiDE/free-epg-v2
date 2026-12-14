@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Calendar, Radio, Search, X } from "lucide-react";
 import { CountryFlag } from "@/components/country/CountryFlag";
 import { Badge } from "@/components/ui/Badge";
+import { LoadError } from "@/components/ui/LoadError";
 import { cn, formatNumber } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { ProgrammeSearchResult } from "@/lib/programmes";
@@ -45,6 +46,7 @@ export function ProgrammesPageClient() {
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     setQ(qFromUrl);
@@ -72,6 +74,7 @@ export function ProgrammesPageClient() {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setError(false);
     const params = new URLSearchParams();
     if (q.trim()) params.set("q", q.trim());
     if (country) params.set("country", country);
@@ -80,6 +83,7 @@ export function ProgrammesPageClient() {
 
     try {
       const res = await fetch(`/api/programmes?${params}`);
+      if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       setResults(data.programmes ?? []);
       setTotalPages(data.pagination?.pages ?? 1);
@@ -88,6 +92,7 @@ export function ProgrammesPageClient() {
       setResults([]);
       setTotalPages(1);
       setTotal(0);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -205,7 +210,9 @@ export function ProgrammesPageClient() {
         )}
       </div>
 
-      {loading ? (
+      {error ? (
+        <LoadError message={t("common.loadError")} onRetry={() => void load()} />
+      ) : loading ? (
         <div className="space-y-3" aria-busy="true" aria-live="polite">
           {[...Array(5)].map((_, i) => (
             <div key={i} className="h-24 rounded-xl bg-[var(--border)] animate-pulse" />
