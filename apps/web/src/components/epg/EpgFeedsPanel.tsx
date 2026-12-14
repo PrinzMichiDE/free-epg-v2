@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FileCode, Satellite } from "lucide-react";
+import { useI18n } from "@/lib/i18n/I18nProvider";
 import { XmlUrlBox } from "./XmlUrlBox";
 
 interface EpgFeedsPanelProps {
@@ -13,25 +14,26 @@ export function EpgFeedsPanel({
   countryCode,
   showEnigma2Links = true,
 }: EpgFeedsPanelProps) {
+  const { t } = useI18n();
   const cc = countryCode.toLowerCase();
 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted-foreground)]">
         <Satellite className="h-4 w-4" aria-hidden />
-        Verfügbare EPG-Feeds
+        {t("epgFeeds.title")}
       </div>
 
       <XmlUrlBox
-        title="XMLTV"
-        description="Standardformat für Kodi, IPTV-Apps und PVR-Software."
+        title={t("epgFeeds.xmltvTitle")}
+        description={t("epgFeeds.xmltvDescription")}
         url={`/api/epg/${cc}.xml`}
         gzipUrl={`/api/epg/${cc}.xml.gz`}
       />
 
       <XmlUrlBox
-        title="Rytec XML"
-        description="Enigma2-kompatibel: nach Kanal sortiert, Kategorie als Untertitel."
+        title={t("epgFeeds.rytecTitle")}
+        description={t("epgFeeds.rytecDescription")}
         url={`/api/epg/rytec/${cc}.xml`}
         gzipUrl={`/api/epg/rytec/${cc}.xml.gz`}
       />
@@ -45,7 +47,7 @@ export function EpgFeedsPanel({
           <ul className="space-y-1.5 text-[var(--muted-foreground)]">
             <li>
               <Link href="/docs/enigma2" className="text-[var(--primary)] hover:underline underline-offset-4">
-                Setup-Anleitung
+                {t("epgFeeds.setupGuide")}
               </Link>
             </li>
             <li>
@@ -55,7 +57,7 @@ export function EpgFeedsPanel({
                 rel="noopener noreferrer"
                 className="text-[var(--primary)] hover:underline underline-offset-4"
               >
-                Channel-Map Vorlage ({cc.toUpperCase()})
+                {t("epgFeeds.channelTemplate", { country: cc.toUpperCase() })}
               </a>
             </li>
             <li>
@@ -65,7 +67,7 @@ export function EpgFeedsPanel({
                 rel="noopener noreferrer"
                 className="text-[var(--primary)] hover:underline underline-offset-4"
               >
-                sources.xml (alle Länder)
+                {t("epgFeeds.sources")}
               </a>
             </li>
           </ul>

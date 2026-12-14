@@ -289,6 +289,14 @@ export const de = {
   "m3u.upload.import": "Importieren",
   "m3u.upload.failed": "Upload fehlgeschlagen. Bitte Datei oder URL prüfen und erneut versuchen.",
   "m3u.upload.tooLarge": "Die Datei ist zu groß (max. 5 MB).",
+  "epgFeeds.title": "Verfügbare EPG-Feeds",
+  "epgFeeds.xmltvTitle": "XMLTV",
+  "epgFeeds.xmltvDescription": "Standardformat für Kodi, IPTV-Apps und PVR-Software.",
+  "epgFeeds.rytecTitle": "Rytec XML",
+  "epgFeeds.rytecDescription": "Enigma2-kompatibel: nach Kanal sortiert, Kategorie als Untertitel.",
+  "epgFeeds.setupGuide": "Setup-Anleitung",
+  "epgFeeds.channelTemplate": "Channel-Map-Vorlage ({country})",
+  "epgFeeds.sources": "sources.xml (alle Länder)",
 } as const;
 
 export type MessageKey = keyof typeof de;

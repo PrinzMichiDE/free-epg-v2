@@ -292,4 +292,12 @@ export const hi = {
   "m3u.upload.import": "Import",
   "m3u.upload.failed": "Upload failed. Check the file or URL and try again.",
   "m3u.upload.tooLarge": "The file is too large (max. 5 MB).",
+  "epgFeeds.title": "Available EPG feeds",
+  "epgFeeds.xmltvTitle": "XMLTV",
+  "epgFeeds.xmltvDescription": "Standard format for Kodi, IPTV apps and PVR software.",
+  "epgFeeds.rytecTitle": "Rytec XML",
+  "epgFeeds.rytecDescription": "Enigma2-compatible: sorted by channel, category as subtitle.",
+  "epgFeeds.setupGuide": "Setup guide",
+  "epgFeeds.channelTemplate": "Channel map template ({country})",
+  "epgFeeds.sources": "sources.xml (all countries)",
 } as const;

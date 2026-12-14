@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Localize EPG feed panel
+
+### Fixed
+- The shared EPG feeds panel (country detail pages) no longer hardcodes German labels and descriptions; all copy is translated.
+- The channel-map template label now includes the country code through an i18n parameter.
+
 ## 2026-12-14 — M3U upload feedback and localization
 
 ### Fixed
