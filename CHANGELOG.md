@@ -32,6 +32,14 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — M3U upload feedback and localization
+
+### Fixed
+- Failed uploads now show a readable error and the loading state is always cleared.
+- Oversized files are rejected locally with a clear message instead of a silent failure.
+- The URL field has a screen-reader label and the import controls use the shared button styling.
+- All upload-page copy is localized; German and English translations were added.
+
 ## 2026-12-13 — M3U review page resilience
 
 ### Fixed

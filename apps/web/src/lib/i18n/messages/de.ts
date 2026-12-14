@@ -279,6 +279,16 @@ export const de = {
   "m3u.review.statusUncertain": "Unsicher",
   "m3u.review.statusUnmatched": "Kein Match",
   "m3u.review.empty": "Diese Playlist enthält keine Einträge.",
+  "m3u.upload.title": "M3U Matcher",
+  "m3u.upload.description": "M3U-Playlist hochladen — tvg-id wird automatisch an FreeEPG angepasst.",
+  "m3u.upload.dropHint": "M3U-Datei hier ablegen (max. 5 MB)",
+  "m3u.upload.chooseFile": "Datei auswählen",
+  "m3u.upload.processing": "Verarbeite …",
+  "m3u.upload.urlPlaceholder": "Oder M3U-URL eingeben …",
+  "m3u.upload.urlLabel": "M3U-URL",
+  "m3u.upload.import": "Importieren",
+  "m3u.upload.failed": "Upload fehlgeschlagen. Bitte Datei oder URL prüfen und erneut versuchen.",
+  "m3u.upload.tooLarge": "Die Datei ist zu groß (max. 5 MB).",
 } as const;
 
 export type MessageKey = keyof typeof de;
