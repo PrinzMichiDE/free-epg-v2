@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Documentation endpoint check
+
+### Fixed
+- The docs overview linked to `/api/epg.xml`, which has no route or rewrite; it now points to the real global feed at `/api/epg`.
+- Added a regression test that every documented API endpoint matches an actual route or rewrite.
+
 ## 2026-12-14 — Custom list EPG URLs
 
 ### Fixed
