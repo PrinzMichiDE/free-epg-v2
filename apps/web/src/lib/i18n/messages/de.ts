@@ -453,6 +453,23 @@ export const de = {
   "footer.imprint": "Impressum",
   "footer.privacy": "Datenschutz",
   "footer.takedown": "Takedown",
+  "admin.common.none": "—",
+  "admin.jobs.title": "Job-Historie",
+  "admin.jobs.loading": "Job-Historie wird geladen …",
+  "admin.jobs.loadError": "Job-Historie konnte nicht geladen werden.",
+  "admin.jobs.empty": "Noch keine Jobs vorhanden.",
+  "admin.jobs.id": "ID",
+  "admin.jobs.type": "Typ",
+  "admin.jobs.country": "Land",
+  "admin.jobs.status": "Status",
+  "admin.jobs.started": "Gestartet",
+  "admin.analytics.title": "Analytics",
+  "admin.analytics.loading": "Analytics wird geladen …",
+  "admin.analytics.loadError": "Analytics konnten nicht geladen werden.",
+  "admin.analytics.pageViews": "Page Views ({days} Tage)",
+  "admin.analytics.apiRequests": "API-Requests ({days} Tage)",
+  "admin.analytics.topCountries": "Top-Länder (API)",
+  "admin.analytics.chartLabel": "API-Requests nach Land",
 } as const;
 
 export type MessageKey = keyof typeof de;

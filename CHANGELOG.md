@@ -32,6 +32,13 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Admin jobs and analytics states
+
+### Fixed
+- Admin job history and analytics pages are localized and now show loading, empty and retryable error states.
+- Job timestamps use the selected locale instead of a fixed `de-DE` format.
+- Table headers have proper scopes, and chart values are formatted for the selected locale.
+
 ## 2026-12-14 — Footer legal links
 
 ### Fixed
