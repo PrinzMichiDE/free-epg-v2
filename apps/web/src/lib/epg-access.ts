@@ -12,6 +12,10 @@ export function isSupportedEpgCountry(country: string): boolean {
   return EPG_COUNTRY_PATTERN.test(cc) && SUPPORTED_EPG_COUNTRIES.includes(cc);
 }
 
+export function normalizeListId(raw: string): string {
+  return raw.replace(/\.xml(\.gz)?$/i, "");
+}
+
 export function isValidListId(id: string): boolean {
   return LIST_ID_PATTERN.test(id);
 }

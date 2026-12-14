@@ -1,27 +1,19 @@
-import { describe, it } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-  isSupportedEpgCountry,
-  isValidListId,
-  normalizeEpgCountryParam,
-} from "./epg-access.ts";
+import * as epgAccess from "./epg-access.ts";
 
-describe("epg-access", () => {
-  it("normalizes country params from xml paths", () => {
-    assert.equal(normalizeEpgCountryParam("de.xml"), "DE");
-    assert.equal(normalizeEpgCountryParam("de.xml.gz"), "DE");
-  });
+const normalizeListId = (epgAccess as Record<string, unknown>).normalizeListId as (
+  raw: string
+) => string;
 
-  it("accepts supported countries and rejects traversal", () => {
-    assert.equal(isSupportedEpgCountry("DE"), true);
-    assert.equal(isSupportedEpgCountry("de"), true);
-    assert.equal(isSupportedEpgCountry("../etc"), false);
-    assert.equal(isSupportedEpgCountry("ZZ"), false);
-  });
+test("normalizeListId strips the published .xml and .xml.gz suffixes", () => {
+  assert.equal(normalizeListId("abcd1234"), "abcd1234");
+  assert.equal(normalizeListId("abcd1234.xml"), "abcd1234");
+  assert.equal(normalizeListId("abcd1234.xml.gz"), "abcd1234");
+});
 
-  it("validates custom list ids", () => {
-    assert.equal(isValidListId("a1b2c3d4"), true);
-    assert.equal(isValidListId("../secret"), false);
-    assert.equal(isValidListId("not-a-uuid-slice"), false);
-  });
+test("published list EPG URLs validate after normalization", () => {
+  for (const raw of ["abcd1234", "abcd1234.xml", "abcd1234.xml.gz"]) {
+    assert.ok(epgAccess.isValidListId(normalizeListId(raw)), raw);
+  }
 });

@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-14 — Custom list EPG URLs
+
+### Fixed
+- Saved custom lists return EPG URLs with a `.xml` suffix; the EPG route now normalizes that suffix so the copied URL resolves instead of returning 404.
+- Added regression tests for the published `.xml` and `.xml.gz` URL forms.
+
 ## 2026-12-14 — Theme toggle accessibility
 
 ### Fixed

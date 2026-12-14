@@ -1,13 +1,14 @@
 import { streamFileResponse } from "@/lib/xml-response";
 import { listXmlPath } from "@/lib/epg-paths";
-import { isValidListId } from "@/lib/epg-access";
+import { isValidListId, normalizeListId } from "@/lib/epg-access";
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const { id: rawId } = await params;
+    const id = normalizeListId(rawId);
 
     if (!isValidListId(id)) {
       return new Response("List not found", { status: 404 });
