@@ -140,11 +140,13 @@ export default function ListBuilderPage() {
             </Button>
           </div>
 
-          {searchError && (
-            <p role="alert" className="mb-3 text-sm text-[var(--destructive)]">
-              {t("listBuilder.searchError")}
-            </p>
-          )}
+          <div role="alert" className="min-h-6">
+            {searchError && (
+              <p className="text-sm text-[var(--destructive)]">
+                {t("listBuilder.searchError")}
+              </p>
+            )}
+          </div>
 
           <ul className="space-y-2 max-h-96 overflow-y-auto">
             {results.map((channel) => (
@@ -202,11 +204,13 @@ export default function ListBuilderPage() {
             {saving ? t("listBuilder.saving") : t("listBuilder.save")}
           </Button>
 
-          {saveError && (
-            <p role="alert" className="mt-4 text-sm text-[var(--destructive)]">
-              {t("listBuilder.saveError")}
-            </p>
-          )}
+          <div role="alert" className="mt-4 min-h-6">
+            {saveError && (
+              <p className="text-sm text-[var(--destructive)]">
+                {t("listBuilder.saveError")}
+              </p>
+            )}
+          </div>
 
           {listUrl && (
             <div className="mt-4 p-4 rounded-sm bg-[var(--card)] border border-[var(--border)]">
@@ -230,11 +234,13 @@ export default function ListBuilderPage() {
                   {copied ? t("common.copied") : ""}
                 </span>
               </div>
-              {copyError && (
-                <p role="alert" className="mt-2 text-sm text-[var(--destructive)]">
-                  {t("xmlUrl.copyFailed")}
-                </p>
-              )}
+              <div role="alert" className="mt-2 min-h-6">
+                {copyError && (
+                  <p className="text-sm text-[var(--destructive)]">
+                    {t("xmlUrl.copyFailed")}
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </section>

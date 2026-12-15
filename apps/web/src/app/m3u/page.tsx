@@ -109,15 +109,13 @@ export default function M3uUploadPage() {
           className="flex-1 min-h-[2.75rem] px-4 py-3 rounded-sm border border-[var(--border)] bg-[var(--card)]"
         />
         <Button onClick={() => void handleUrl()} disabled={loading || !url.trim()}>
-          {t("m3u.upload.import")}
+          {loading ? t("m3u.upload.processing") : t("m3u.upload.import")}
         </Button>
       </div>
 
-      {error && (
-        <p role="alert" className="mt-4 text-sm text-[var(--destructive)]">
-          {error}
-        </p>
-      )}
+      <div role="alert" className="mt-4 min-h-6">
+        {error && <p className="text-sm text-[var(--destructive)]">{error}</p>}
+      </div>
     </div>
   );
 }

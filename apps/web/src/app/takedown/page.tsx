@@ -68,11 +68,15 @@ export default function TakedownPage() {
         {t("takedown.description")}
       </p>
 
-      {status === "success" ? (
-        <div role="status" className="rounded-sm border border-[var(--success)] p-4">
-          <p className="text-sm text-[var(--success)]">{message}</p>
-        </div>
-      ) : (
+      <div role="status" className="min-h-6">
+        {status === "success" && (
+          <p className="rounded-sm border border-[var(--success)] p-4 text-sm text-[var(--success)]">
+            {message}
+          </p>
+        )}
+      </div>
+
+      {status !== "success" && (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="requesterEmail" className="block text-sm font-medium mb-1">
@@ -181,11 +185,13 @@ export default function TakedownPage() {
             />
           </div>
 
-          {status === "error" && (
-            <div role="alert" className="rounded-sm border border-[var(--destructive)] p-3">
-              <p className="text-sm text-[var(--destructive)]">{message}</p>
-            </div>
-          )}
+          <div role="alert" className="min-h-6">
+            {status === "error" && (
+              <p className="rounded-sm border border-[var(--destructive)] p-3 text-sm text-[var(--destructive)]">
+                {message}
+              </p>
+            )}
+          </div>
 
           <Button type="submit" disabled={status === "submitting"}>
             {status === "submitting" ? t("takedown.submitting") : t("takedown.submit")}

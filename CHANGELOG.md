@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-15 — Stable form status announcements
+
+### Fixed
+- M3U upload, custom list builder, and takedown form now keep alert/status regions in the DOM so errors and success messages are announced reliably.
+- The M3U URL import button shows progress while a request is running.
+
 ## 2026-12-14 — Locale-aware formatting
 
 ### Fixed
