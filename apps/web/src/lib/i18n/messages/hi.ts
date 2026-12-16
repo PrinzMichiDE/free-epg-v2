@@ -54,6 +54,7 @@ export const hi = {
   "common.globalEpg": "वैश्विक",
   "common.home": "होम पर वापस",
   "common.retry": "पुनः लोड करें",
+  "common.pagination": "Pagination",
   "common.pending": "लंबित",
   "common.updated": "अपडेट: {date}",
   "common.xmltv": "XMLTV",

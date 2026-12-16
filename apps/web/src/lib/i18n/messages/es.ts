@@ -54,6 +54,7 @@ export const es = {
   "common.globalEpg": "Global",
   "common.home": "Volver al inicio",
   "common.retry": "Recargar",
+  "common.pagination": "Pagination",
   "common.pending": "Pendiente",
   "common.updated": "Actualizado: {date}",
   "common.xmltv": "XMLTV",

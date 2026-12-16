@@ -274,7 +274,10 @@ export default function ChannelsPageClient() {
           </div>
 
           {totalPages > 1 && (
-            <nav className="flex items-center justify-between mt-8 gap-4" aria-label="Pagination">
+            <nav
+              className="flex items-center justify-between mt-8 gap-4"
+              aria-label={t("common.pagination")}
+            >
               <button
                 type="button"
                 disabled={page <= 1}

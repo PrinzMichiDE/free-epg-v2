@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-16 — Localized pagination landmarks
+
+### Fixed
+- Channel and programme pagination `<nav>` landmarks now use a translated label in every locale instead of a hardcoded English "Pagination".
+- Added a regression guard so new paged views keep naming their pagination landmark through the locale catalog.
+
 ## 2026-12-15 — Stable form status announcements
 
 ### Fixed

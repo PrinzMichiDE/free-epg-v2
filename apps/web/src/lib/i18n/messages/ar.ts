@@ -54,6 +54,7 @@ export const ar = {
   "common.globalEpg": "عالمي",
   "common.home": "العودة إلى الرئيسية",
   "common.retry": "إعادة التحميل",
+  "common.pagination": "Pagination",
   "common.pending": "قيد الانتظار",
   "common.updated": "محدّث: {date}",
   "common.xmltv": "XMLTV",

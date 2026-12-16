@@ -54,6 +54,7 @@ export const ta = {
   "common.globalEpg": "உலகளாவிய",
   "common.home": "முகப்புக்குத் திரும்பு",
   "common.retry": "மீண்டும் ஏற்று",
+  "common.pagination": "Pagination",
   "common.pending": "நிலுவையில்",
   "common.updated": "புதுப்பிக்கப்பட்டது: {date}",
   "common.xmltv": "XMLTV",

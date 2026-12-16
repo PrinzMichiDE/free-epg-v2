@@ -54,6 +54,7 @@ export const sw = {
   "common.globalEpg": "Ulimwenguni",
   "common.home": "Rudi nyumbani",
   "common.retry": "Pakia tena",
+  "common.pagination": "Pagination",
   "common.pending": "Inasubiri",
   "common.updated": "Imesasishwa: {date}",
   "common.xmltv": "XMLTV",

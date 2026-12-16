@@ -54,6 +54,7 @@ export const bn = {
   "common.globalEpg": "বিশ্বব্যাপী",
   "common.home": "হোমে ফিরুন",
   "common.retry": "পুনরায় লোড করুন",
+  "common.pagination": "Pagination",
   "common.pending": "মুলতুবি",
   "common.updated": "আপডেট: {date}",
   "common.xmltv": "XMLTV",

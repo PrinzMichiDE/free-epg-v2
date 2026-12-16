@@ -54,6 +54,7 @@ export const vi = {
   "common.globalEpg": "Toàn cầu",
   "common.home": "Về trang chủ",
   "common.retry": "Tải lại",
+  "common.pagination": "Pagination",
   "common.pending": "Đang chờ",
   "common.updated": "Cập nhật: {date}",
   "common.xmltv": "XMLTV",

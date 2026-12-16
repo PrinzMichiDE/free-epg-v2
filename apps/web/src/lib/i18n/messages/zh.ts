@@ -53,6 +53,7 @@ export const zh = {
   "common.globalEpg": "全球",
   "common.home": "返回首页",
   "common.retry": "重新加载",
+  "common.pagination": "Pagination",
   "common.pending": "待处理",
   "common.updated": "更新于 {date}",
   "common.xmltv": "XMLTV",

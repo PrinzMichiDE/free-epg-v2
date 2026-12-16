@@ -54,6 +54,7 @@ export const te = {
   "common.globalEpg": "గ్లోబల్",
   "common.home": "హోమ్‌కు తిరిగి",
   "common.retry": "మళ్లీ లోడ్ చేయండి",
+  "common.pagination": "Pagination",
   "common.pending": "వేచి ఉంది",
   "common.updated": "నవీకరించబడింది: {date}",
   "common.xmltv": "XMLTV",

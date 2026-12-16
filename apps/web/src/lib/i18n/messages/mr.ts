@@ -54,6 +54,7 @@ export const mr = {
   "common.globalEpg": "जागतिक",
   "common.home": "मुख्यपृष्ठावर परत",
   "common.retry": "पुन्हा लोड करा",
+  "common.pagination": "Pagination",
   "common.pending": "प्रलंबित",
   "common.updated": "अद्यतन: {date}",
   "common.xmltv": "XMLTV",

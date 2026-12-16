@@ -54,6 +54,7 @@ export const ru = {
   "common.globalEpg": "Глобальный",
   "common.home": "На главную",
   "common.retry": "Повторить загрузку",
+  "common.pagination": "Pagination",
   "common.pending": "Ожидание",
   "common.updated": "Обновлено: {date}",
   "common.xmltv": "XMLTV",

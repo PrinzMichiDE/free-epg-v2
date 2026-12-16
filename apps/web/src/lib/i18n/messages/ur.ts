@@ -54,6 +54,7 @@ export const ur = {
   "common.globalEpg": "عالمی",
   "common.home": "ہوم پر واپس",
   "common.retry": "دوبارہ لوڈ کریں",
+  "common.pagination": "Pagination",
   "common.pending": "زیر التواء",
   "common.updated": "اپ ڈیٹ: {date}",
   "common.xmltv": "XMLTV",

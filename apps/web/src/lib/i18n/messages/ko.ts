@@ -54,6 +54,7 @@ export const ko = {
   "common.globalEpg": "글로벌",
   "common.home": "홈으로",
   "common.retry": "다시 로드",
+  "common.pagination": "Pagination",
   "common.pending": "대기 중",
   "common.updated": "업데이트: {date}",
   "common.xmltv": "XMLTV",

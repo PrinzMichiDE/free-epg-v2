@@ -54,6 +54,7 @@ export const ja = {
   "common.globalEpg": "グローバル",
   "common.home": "ホームに戻る",
   "common.retry": "再読み込み",
+  "common.pagination": "Pagination",
   "common.pending": "保留中",
   "common.updated": "更新: {date}",
   "common.xmltv": "XMLTV",

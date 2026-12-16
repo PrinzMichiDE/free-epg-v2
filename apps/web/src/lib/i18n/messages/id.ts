@@ -54,6 +54,7 @@ export const id = {
   "common.globalEpg": "Global",
   "common.home": "Kembali ke beranda",
   "common.retry": "Muat ulang",
+  "common.pagination": "Pagination",
   "common.pending": "Tertunda",
   "common.updated": "Diperbarui: {date}",
   "common.xmltv": "XMLTV",

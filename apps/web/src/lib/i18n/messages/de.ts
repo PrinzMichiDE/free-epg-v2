@@ -53,6 +53,7 @@ export const de = {
   "common.globalEpg": "Global",
   "common.home": "Zur Startseite",
   "common.retry": "Erneut laden",
+  "common.pagination": "Seitennavigation",
   "common.pending": "Pending",
   "common.updated": "Aktualisiert: {date}",
   "common.xmltv": "XMLTV",

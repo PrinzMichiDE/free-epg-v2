@@ -54,6 +54,7 @@ export const tr = {
   "common.globalEpg": "Küresel",
   "common.home": "Ana sayfaya dön",
   "common.retry": "Yeniden yükle",
+  "common.pagination": "Pagination",
   "common.pending": "Beklemede",
   "common.updated": "Güncellendi: {date}",
   "common.xmltv": "XMLTV",
