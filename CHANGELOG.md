@@ -32,6 +32,12 @@ All notable changes to FreeEPG are documented here. Detailed compliance-oriented
 ### Fixed
 - Upgraded `drizzle-kit` in `@freeepg/db` to `^0.31.11` to resolve the high-severity advisory blocking the CI audit gate.
 
+## 2026-12-16 — Language switcher keyboard semantics
+
+### Fixed
+- Replaced the language switcher's hand-rolled `listbox`/`option` roles with a disclosure-style popup of native buttons marked with `aria-current`.
+- The switcher now closes on Escape and returns focus to its trigger, including after a language is selected.
+
 ## 2026-12-16 — Localized pagination landmarks
 
 ### Fixed

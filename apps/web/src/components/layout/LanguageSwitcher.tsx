@@ -10,6 +10,7 @@ export function LanguageSwitcher({ className, compact = false }: { className?: s
   const { locale, setLocale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const current = LOCALES.find((l) => l.code === locale)!;
 
@@ -24,8 +25,18 @@ export function LanguageSwitcher({ className, compact = false }: { className?: s
   }, []);
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <div
+      ref={rootRef}
+      className={cn("relative", className)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          triggerRef.current?.focus();
+        }
+      }}
+    >
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
@@ -36,7 +47,6 @@ export function LanguageSwitcher({ className, compact = false }: { className?: s
         )}
         aria-label={t("lang.select")}
         aria-expanded={open}
-        aria-haspopup="listbox"
       >
         <Globe className="h-4 w-4 shrink-0 opacity-70" aria-hidden />
         {compact ? (
@@ -64,7 +74,6 @@ export function LanguageSwitcher({ className, compact = false }: { className?: s
 
       {open && (
         <ul
-          role="listbox"
           aria-label={t("lang.label")}
           className={cn(
             "absolute z-50 max-h-72 overflow-y-auto overscroll-contain",
@@ -73,12 +82,14 @@ export function LanguageSwitcher({ className, compact = false }: { className?: s
           )}
         >
           {LOCALES.map((item) => (
-            <li key={item.code} role="option" aria-selected={item.code === locale}>
+            <li key={item.code}>
               <button
                 type="button"
+                aria-current={item.code === locale ? "true" : undefined}
                 onClick={() => {
                   setLocale(item.code as LocaleCode);
                   setOpen(false);
+                  triggerRef.current?.focus();
                 }}
                 className={cn(
                   "w-full text-left px-3 py-2 text-sm transition-colors",
